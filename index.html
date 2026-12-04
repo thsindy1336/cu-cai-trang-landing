@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tổng hợp 16 món thời trang xinh | Anniee Diary</title>
-<meta name="description" content="16 món thời trang xinh trong video tổng hợp của Anniee Diary. Bấm số món hoặc tìm tên là thấy ngay link mua.">
-<meta property="og:title" content="Tổng hợp 16 món thời trang xinh | Anniee Diary">
-<meta property="og:description" content="Tìm đúng món bạn thích trong video, bấm là tới chỗ mua.">
+<title>Video tổng hợp mỗi ngày | Anniee Diary</title>
+<meta name="description" content="Video tổng hợp 16 món thời trang xinh mỗi ngày của Anniee Diary. Bấm vào video để xem đủ link mua của ngày đó.">
+<meta property="og:title" content="Video tổng hợp mỗi ngày | Anniee Diary">
+<meta property="og:description" content="Bấm vào video để xem đủ link mua của ngày đó.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
 <style>
@@ -29,366 +29,49 @@
     color: var(--pink-dark); font-weight: 700; }
   .hero h1 { font-size: 26px; line-height: 1.3; margin: 10px 0 6px; font-weight: 800; color: #c2255c; }
   .hero p { font-size: 14.5px; color: var(--muted); }
-  .hero .video { position: relative; aspect-ratio: 16 / 9; margin-top: 16px;
-    border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.20); background: #000; }
-  .hero .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .hero .meta { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
-  /* How it works */
-  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 12px 10px; text-align: center; font-size: 13px; }
-  .step b { display: block; font-size: 20px; margin-bottom: 2px; }
-  .step span { color: var(--muted); font-size: 12.5px; }
-
-  /* Sticky toolbar */
-  .toolbar { position: sticky; top: 0; z-index: 20; background: var(--pink-soft);
-    padding: 12px 0 8px; }
-  .search { width: 100%; padding: 12px 16px; font-size: 16px; border-radius: 999px;
-    border: 2px solid var(--line); background: #fff; outline: none; color: var(--ink); }
-  .search:focus { border-color: var(--pink); }
-  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 4px;
-    scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: 0 0 auto; border: 1.5px solid var(--line); background: #fff;
-    color: var(--pink-dark); font-weight: 700; font-size: 13.5px;
-    padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-  .chip.active, .chip:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
-  .count { font-size: 13px; color: var(--muted); padding: 2px 4px 0; }
-
-  /* Product grid */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    overflow: hidden; display: flex; flex-direction: column;
-    transition: box-shadow .2s, border-color .2s; cursor: pointer; }
-  .card.flash { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,92,138,.45); }
-  .thumb { position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: var(--pink-pale); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .badge { position: absolute; top: 8px; left: 8px; background: var(--pink);
-    color: #fff; font-weight: 800; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
-  .ts { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,.65);
-    color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    border: none; cursor: pointer; }
-  .body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-  .name { font-size: 14px; font-weight: 700; line-height: 1.35;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .price { font-size: 15px; font-weight: 800; color: var(--pink-dark); }
-  .price small { font-size: 12px; color: var(--muted); font-weight: 500; }
-  .buy { margin-top: auto; width: 100%; border: none; background: var(--pink);
-    color: #fff; font-weight: 800; font-size: 14.5px; padding: 10px 0; border-radius: 12px;
-    cursor: pointer; }
-  .buy:active { background: var(--pink-dark); }
-  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted);
-    padding: 30px 10px; font-size: 14.5px; }
+  /* Video list */
+  .vlist { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+  @media (min-width: 640px) { .vlist { grid-template-columns: 1fr 1fr; } }
+  .vcard { display: block; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; overflow: hidden; text-decoration: none; }
+  .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vdur { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,.65);
+    color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .vbody { display: block; padding: 12px 14px 14px; }
+  .vbody b { display: block; font-size: 15.5px; line-height: 1.35; }
+  .vmeta { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
 
   footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; line-height: 1.7; }
   footer b { color: var(--pink-dark); }
-  .archive { margin-top: 30px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: 16px 18px; }
-  .archive h2 { font-size: 16px; color: var(--pink-dark); margin: 0 0 4px; }
-  .archive p { font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
-  .archive a.arch-card { display: flex; gap: 12px; align-items: center; text-decoration: none;
-    padding: 10px 0; border-top: 1px dashed var(--line); }
-  .archive a.arch-card:first-of-type { border-top: none; }
-  .archive a.arch-card img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: none; }
-  .archive .arch-date { display: block; font-size: 15px; font-weight: 800; color: var(--pink-dark); }
-  .archive .arch-title { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-
-  /* Toast */
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-    background: #3d2b33; color: #fff; font-size: 14px; padding: 12px 18px; border-radius: 999px;
-    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
-    max-width: 92vw; text-align: center; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
     <div class="brand">Anniee Diary · Annie's World ♡</div>
-    <h1>Tổng hợp 16 món thời trang xinh</h1>
-    <p>Thích món nào, bấm số món hoặc tìm tên là thấy ngay link mua.</p>
-    <div class="video"><iframe src="https://www.youtube.com/embed/q7_yqlcnfRs" title="Tổng hợp 16 món thời trang xinh | Anniee Diary" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-    <div class="meta">Video dài · 04/12/2026 · 16 món · 4 phút 23 giây</div>
+    <h1>Video tổng hợp mỗi ngày</h1>
+    <p>Mỗi ngày một video 16 món xinh. Bấm vào video để xem đủ link mua của ngày đó ♡</p>
   </header>
 
-  <section class="steps">
-    <div class="step"><b>1️⃣</b><span>Nhớ số món trong video</span></div>
-    <div class="step"><b>2️⃣</b><span>Bấm chip số hoặc tìm tên</span></div>
-    <div class="step"><b>3️⃣</b><span>Bấm Mua ngay để tới Shopee</span></div>
-  </section>
-
-  <div class="toolbar">
-    <input class="search" id="search" type="search" placeholder="Tìm món: gõ số (vd 7) hoặc tên món…" autocomplete="off">
-    <div class="chips" id="chips"></div>
-    <div class="count" id="count"></div>
-  </div>
-
-  <main class="grid" id="grid"></main>
-
-  <section class="archive">
-    <h2>Các video tổng hợp khác ♡</h2>
-    <p>Mỗi ngày một video 16 món, bấm vào video để xem đủ link mua của ngày đó.</p>
-    <a class="arch-card" href="/20261204/">
-      <img src="/assets/img/mon-01.webp" alt="Video ngày 04/12/2026">
-      <span>
-        <span class="arch-date">04/12/2026</span>
-        <span class="arch-title">Tổng hợp 16 món thời trang xinh · Món đầu: Giày Mary Jane hồng bông nơ</span>
+  <main class="vlist">
+    <a class="vcard" href="/20261204/">
+      <span class="vthumb">
+        <img src="/assets/img/video-20261204.webp" alt="Video tổng hợp ngày 04/12/2026">
+        <span class="vdur">4:23</span>
+      </span>
+      <span class="vbody">
+        <b>Tổng hợp 16 món thời trang xinh</b>
+        <span class="vmeta">04/12/2026 · 16 món · Món đầu: Giày Mary Jane hồng bông nơ</span>
       </span>
     </a>
-  </section>
+  </main>
 
   <footer>
     Mua qua link ở đây là ủng hộ kênh <b>Anniee Diary</b> đó ạ ♡<br>
     Giá và ưu đãi theo giá Shopee tại thời điểm bạn mở link.
   </footer>
 </div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const VIDEO_URL = "https://www.youtube.com/watch?v=q7_yqlcnfRs";
-const PRODUCTS = [
-  {
-    "n": 1,
-    "name": "Giày Mary Jane hồng bông nơ gót vuông",
-    "img": "/assets/img/mon-01.webp",
-    "ts": "0:04",
-    "start_s": 4,
-    "link": "https://thuydeal.site/x3c",
-    "price": "89.100₫"
-  },
-  {
-    "n": 2,
-    "name": "Túi xách nhung đỏ rượu phối dây thắt lưng",
-    "img": "/assets/img/mon-02.webp",
-    "ts": "0:20",
-    "start_s": 20,
-    "link": null,
-    "price": null
-  },
-  {
-    "n": 3,
-    "name": "Giày slingback trắng kem nơ hồng gót vuông",
-    "img": "/assets/img/mon-03.webp",
-    "ts": "0:36",
-    "start_s": 36,
-    "link": "https://thuydeal.site/2pm",
-    "price": "226.800₫"
-  },
-  {
-    "n": 4,
-    "name": "Dép xỏ ngón gấu nâu",
-    "img": "/assets/img/mon-04.webp",
-    "ts": "0:52",
-    "start_s": 52,
-    "link": "https://thuydeal.site/dLc",
-    "price": "63.200–79.200₫"
-  },
-  {
-    "n": 5,
-    "name": "Set Túi xách và Guốc caro ô",
-    "img": "/assets/img/mon-05.webp",
-    "ts": "1:08",
-    "start_s": 68,
-    "link": null,
-    "price": null
-  },
-  {
-    "n": 6,
-    "name": "Túi xách nhung đen phối dây thắt lưng",
-    "img": "/assets/img/mon-06.webp",
-    "ts": "1:24",
-    "start_s": 84,
-    "link": "https://thuydeal.site/JOX",
-    "price": "119.844₫"
-  },
-  {
-    "n": 7,
-    "name": "Cốc thủy tinh họa tiết nơ nhiều màu",
-    "img": "/assets/img/mon-07.webp",
-    "ts": "1:40",
-    "start_s": 100,
-    "link": "https://thuydeal.site/sa4",
-    "price": "49.000₫"
-  },
-  {
-    "n": 8,
-    "name": "Giày Mary Jane đen đế dày nơ trắng",
-    "img": "/assets/img/mon-08.webp",
-    "ts": "1:56",
-    "start_s": 116,
-    "link": "https://thuydeal.site/DFV",
-    "price": "185.400₫"
-  },
-  {
-    "n": 9,
-    "name": "Túi xách hồng phối dây da báo charm sao",
-    "img": "/assets/img/mon-09.webp",
-    "ts": "2:12",
-    "start_s": 132,
-    "link": null,
-    "price": null
-  },
-  {
-    "n": 10,
-    "name": "Dép lông thỏ trắng",
-    "img": "/assets/img/mon-10.webp",
-    "ts": "2:28",
-    "start_s": 148,
-    "link": "https://thuydeal.site/sBE",
-    "price": "189.000₫"
-  },
-  {
-    "n": 11,
-    "name": "Áo cardigan len hồng cổ ren",
-    "img": "/assets/img/mon-11.webp",
-    "ts": "2:44",
-    "start_s": 164,
-    "link": "https://thuydeal.site/PqD",
-    "price": "265.000₫"
-  },
-  {
-    "n": 12,
-    "name": "Set vo trắng họa tiết nơ chấm bi",
-    "img": "/assets/img/mon-12.webp",
-    "ts": "3:00",
-    "start_s": 180,
-    "link": "https://thuydeal.site/taM",
-    "price": "225.000–385.000₫"
-  },
-  {
-    "n": 13,
-    "name": "Túi xách denim xanh phối dây da nâu charm sao",
-    "img": "/assets/img/mon-13.webp",
-    "ts": "3:16",
-    "start_s": 196,
-    "link": "https://thuydeal.site/g9M",
-    "price": "144.000₫"
-  },
-  {
-    "n": 14,
-    "name": "Áo len nữ thắt bím mềm mại ấm áp thu đông cổ đứng",
-    "img": "/assets/img/mon-14.webp",
-    "ts": "3:32",
-    "start_s": 212,
-    "link": "https://thuydeal.site/s4u",
-    "price": "279.000₫"
-  },
-  {
-    "n": 15,
-    "name": "Giày lười Mary Jane trắng",
-    "img": "/assets/img/mon-15.webp",
-    "ts": "3:48",
-    "start_s": 228,
-    "link": "https://thuydeal.site/VWv",
-    "price": "510.000₫"
-  },
-  {
-    "n": 16,
-    "name": "Bộ 3 kẹp tóc càng cua hoạt hình",
-    "img": "/assets/img/mon-16.webp",
-    "ts": "4:04",
-    "start_s": 244,
-    "link": "https://thuydeal.site/6xU",
-    "price": "58.335₫"
-  }
-];
-
-const grid = document.getElementById("grid");
-const chipsBox = document.getElementById("chips");
-const countEl = document.getElementById("count");
-const searchEl = document.getElementById("search");
-const toastEl = document.getElementById("toast");
-let toastTimer = null;
-
-function toast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
-}
-
-// Tìm không cần dấu: "guong" vẫn ra "gương", "ao len" ra "áo len".
-function norm(s) {
-  return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
-}
-
-function render(list) {
-  grid.innerHTML = "";
-  countEl.textContent = "Đang hiển thị " + list.length + "/16 món";
-  if (!list.length) {
-    grid.innerHTML = '<div class="empty">Không tìm thấy món này, bạn thử từ khác nhé ♡</div>';
-    return;
-  }
-  list.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.id = "mon-" + p.n;
-    card.innerHTML =
-      '<div class="thumb">' +
-        '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
-        '<span class="badge">Món ' + p.n + '</span>' +
-        '<button class="ts" type="button" title="Xem trong video">▶ ' + p.ts + '</button>' +
-      '</div>' +
-      '<div class="body">' +
-        '<div class="name">' + p.name + '</div>' +
-        '<div class="price">' + (p.price ? p.price : '<small>Giá tốt trên Shopee</small>') + '</div>' +
-        '<button class="buy" type="button">Mua ngay ♡</button>' +
-      '</div>';
-    card.querySelector(".ts").addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (VIDEO_URL) window.open(VIDEO_URL + "&t=" + p.start_s + "s", "_blank");
-      else toast("Món " + p.n + " xuất hiện ở mốc " + p.ts + " trong video nhé ♡");
-    });
-    const goBuy = () => {
-      if (p.link) window.open(p.link, "_blank");
-      else toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
-    };
-    card.querySelector(".buy").addEventListener("click", (e) => { e.stopPropagation(); goBuy(); });
-    card.addEventListener("click", goBuy);
-    grid.appendChild(card);
-  });
-}
-
-function applyFilter() {
-  const q = norm(searchEl.value.trim());
-  let list = PRODUCTS;
-  if (q) {
-    const asNum = parseInt(q, 10);
-    list = PRODUCTS.filter(p => {
-      if (!isNaN(asNum) && String(p.n) === q) return true;
-      return norm(p.name).includes(q);
-    });
-  }
-  document.querySelectorAll(".chip").forEach(c =>
-    c.classList.toggle("active", c.dataset.n === q || (c.dataset.n === "all" && !q)));
-  render(list);
-}
-
-["all", ...PRODUCTS.map(p => p.n)].forEach(v => {
-  const c = document.createElement("button");
-  c.type = "button";
-  c.className = "chip" + (v === "all" ? " active" : "");
-  c.dataset.n = String(v);
-  c.textContent = v === "all" ? "Tất cả" : v;
-  c.addEventListener("click", () => {
-    if (v === "all") { searchEl.value = ""; applyFilter(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    searchEl.value = String(v);
-    applyFilter();
-    const el = document.getElementById("mon-" + v);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.classList.add("flash");
-      setTimeout(() => el.classList.remove("flash"), 1800);
-    }
-  });
-  chipsBox.appendChild(c);
-});
-
-searchEl.addEventListener("input", applyFilter);
-render(PRODUCTS);
-</script>
 </body>
 </html>
