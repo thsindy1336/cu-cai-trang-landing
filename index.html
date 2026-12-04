@@ -88,9 +88,12 @@
     border-radius: 18px; padding: 16px 18px; }
   .archive h2 { font-size: 16px; color: var(--pink-dark); margin: 0 0 4px; }
   .archive p { font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
-  .archive a.arch-item { display: block; font-size: 14.5px; font-weight: 700; color: var(--pink-dark);
-    text-decoration: none; padding: 9px 0; border-top: 1px dashed var(--line); }
-  .archive a.arch-item:first-of-type { border-top: none; }
+  .archive a.arch-card { display: flex; gap: 12px; align-items: center; text-decoration: none;
+    padding: 10px 0; border-top: 1px dashed var(--line); }
+  .archive a.arch-card:first-of-type { border-top: none; }
+  .archive a.arch-card img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: none; }
+  .archive .arch-date { display: block; font-size: 15px; font-weight: 800; color: var(--pink-dark); }
+  .archive .arch-title { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
 
   /* Toast */
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
@@ -126,8 +129,14 @@
 
   <section class="archive">
     <h2>Các video tổng hợp khác ♡</h2>
-    <p>Mỗi ngày một video 16 món, bấm vào ngày để xem đủ link mua của ngày đó.</p>
-    <a class="arch-item" href="/20261204/">04/12/2026 · Tổng hợp 16 món thời trang xinh</a>
+    <p>Mỗi ngày một video 16 món, bấm vào video để xem đủ link mua của ngày đó.</p>
+    <a class="arch-card" href="/20261204/">
+      <img src="/assets/img/mon-01.webp" alt="Video ngày 04/12/2026">
+      <span>
+        <span class="arch-date">04/12/2026</span>
+        <span class="arch-title">Tổng hợp 16 món thời trang xinh · Món đầu: Giày Mary Jane hồng bông nơ</span>
+      </span>
+    </a>
   </section>
 
   <footer>
