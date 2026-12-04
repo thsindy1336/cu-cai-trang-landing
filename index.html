@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tổng hợp 16 món thời trang xinh | Củ Cải Trắng</title>
-<meta name="description" content="16 món thời trang xinh trong video tổng hợp của Củ Cải Trắng. Bấm số món hoặc tìm tên là thấy ngay link mua.">
-<meta property="og:title" content="Tổng hợp 16 món thời trang xinh | Củ Cải Trắng">
+<title>Tổng hợp 16 món thời trang xinh | Anniee Diary</title>
+<meta name="description" content="16 món thời trang xinh trong video tổng hợp của Anniee Diary. Bấm số món hoặc tìm tên là thấy ngay link mua.">
+<meta property="og:title" content="Tổng hợp 16 món thời trang xinh | Anniee Diary">
 <meta property="og:description" content="Tìm đúng món bạn thích trong video, bấm là tới chỗ mua.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
@@ -22,16 +22,17 @@
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 48px; }
 
   /* Hero */
-  .hero { background: linear-gradient(160deg, #ff8fb3 0%, #ff5c8a 55%, #f7a8c4 100%);
-    color: #fff; border-radius: 0 0 28px 28px; padding: 30px 20px 26px;
-    text-align: center; box-shadow: 0 6px 24px rgba(255, 92, 138, .35); }
-  .hero .brand { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .95; }
-  .hero h1 { font-size: 27px; line-height: 1.25; margin: 10px 0 6px; font-weight: 800; }
-  .hero p { font-size: 14.5px; opacity: .95; }
-  .hero .cta { display: inline-block; margin-top: 16px; background: #fff; color: var(--pink-dark);
-    font-weight: 700; font-size: 15px; padding: 11px 22px; border-radius: 999px;
-    text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
-  .hero .meta { margin-top: 12px; font-size: 12.5px; opacity: .9; }
+  .hero { background: linear-gradient(180deg, #ffffff 0%, #fff2f6 55%, #ffe3ee 100%);
+    color: var(--ink); border-radius: 0 0 28px 28px; padding: 26px 20px 24px;
+    text-align: center; border: 1px solid var(--line); border-top: none; }
+  .hero .brand { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--pink-dark); font-weight: 700; }
+  .hero h1 { font-size: 26px; line-height: 1.3; margin: 10px 0 6px; font-weight: 800; color: #c2255c; }
+  .hero p { font-size: 14.5px; color: var(--muted); }
+  .hero .video { position: relative; aspect-ratio: 16 / 9; margin-top: 16px;
+    border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.20); background: #000; }
+  .hero .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .hero .meta { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
   /* How it works */
   .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
@@ -95,10 +96,10 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="brand">Củ Cải Trắng · Annie's World ♡</div>
+    <div class="brand">Anniee Diary · Annie's World ♡</div>
     <h1>Tổng hợp 16 món thời trang xinh</h1>
     <p>Thích món nào, bấm số món hoặc tìm tên là thấy ngay link mua.</p>
-    <a class="cta" id="watchBtn" href="https://www.youtube.com/@anniebeardiary" target="_blank" rel="noopener">▶ Xem lại video</a>
+    <div class="video"><iframe src="https://www.youtube.com/embed/q7_yqlcnfRs" title="Tổng hợp 16 món thời trang xinh | Anniee Diary" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     <div class="meta">Video dài · 04/12/2026 · 16 món · 4 phút 23 giây</div>
   </header>
 
@@ -117,8 +118,7 @@
   <main class="grid" id="grid"></main>
 
   <footer>
-    Mua qua link ở đây là ủng hộ kênh <b>Củ Cải Trắng</b> đó ạ ♡<br>
-    Link mua được rút gọn qua thuydeal.site, bấm vào sẽ chuyển tới Shopee.<br>
+    Mua qua link ở đây là ủng hộ kênh <b>Anniee Diary</b> đó ạ ♡<br>
     Giá và ưu đãi theo giá Shopee tại thời điểm bạn mở link.
   </footer>
 </div>
@@ -126,13 +126,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// TODO: dán link video dài đã đăng lên YouTube vào đây (để nút timestamp mở đúng mốc giờ).
 const VIDEO_URL = "https://www.youtube.com/watch?v=q7_yqlcnfRs";
 const PRODUCTS = [
   {
     "n": 1,
     "name": "Giày Mary Jane hồng bông nơ gót vuông",
-    "img": "assets/img/mon-01.webp",
+    "img": "/assets/img/mon-01.webp",
     "ts": "0:04",
     "start_s": 4,
     "link": "https://thuydeal.site/x3c",
@@ -141,7 +140,7 @@ const PRODUCTS = [
   {
     "n": 2,
     "name": "Túi xách nhung đỏ rượu phối dây thắt lưng",
-    "img": "assets/img/mon-02.webp",
+    "img": "/assets/img/mon-02.webp",
     "ts": "0:20",
     "start_s": 20,
     "link": null,
@@ -150,7 +149,7 @@ const PRODUCTS = [
   {
     "n": 3,
     "name": "Giày slingback trắng kem nơ hồng gót vuông",
-    "img": "assets/img/mon-03.webp",
+    "img": "/assets/img/mon-03.webp",
     "ts": "0:36",
     "start_s": 36,
     "link": "https://thuydeal.site/2pm",
@@ -159,7 +158,7 @@ const PRODUCTS = [
   {
     "n": 4,
     "name": "Dép xỏ ngón gấu nâu",
-    "img": "assets/img/mon-04.webp",
+    "img": "/assets/img/mon-04.webp",
     "ts": "0:52",
     "start_s": 52,
     "link": "https://thuydeal.site/dLc",
@@ -168,7 +167,7 @@ const PRODUCTS = [
   {
     "n": 5,
     "name": "Set Túi xách và Guốc caro ô",
-    "img": "assets/img/mon-05.webp",
+    "img": "/assets/img/mon-05.webp",
     "ts": "1:08",
     "start_s": 68,
     "link": null,
@@ -177,7 +176,7 @@ const PRODUCTS = [
   {
     "n": 6,
     "name": "Túi xách nhung đen phối dây thắt lưng",
-    "img": "assets/img/mon-06.webp",
+    "img": "/assets/img/mon-06.webp",
     "ts": "1:24",
     "start_s": 84,
     "link": "https://thuydeal.site/JOX",
@@ -186,7 +185,7 @@ const PRODUCTS = [
   {
     "n": 7,
     "name": "Cốc thủy tinh họa tiết nơ nhiều màu",
-    "img": "assets/img/mon-07.webp",
+    "img": "/assets/img/mon-07.webp",
     "ts": "1:40",
     "start_s": 100,
     "link": "https://thuydeal.site/sa4",
@@ -195,7 +194,7 @@ const PRODUCTS = [
   {
     "n": 8,
     "name": "Giày Mary Jane đen đế dày nơ trắng",
-    "img": "assets/img/mon-08.webp",
+    "img": "/assets/img/mon-08.webp",
     "ts": "1:56",
     "start_s": 116,
     "link": "https://thuydeal.site/DFV",
@@ -204,7 +203,7 @@ const PRODUCTS = [
   {
     "n": 9,
     "name": "Túi xách hồng phối dây da báo charm sao",
-    "img": "assets/img/mon-09.webp",
+    "img": "/assets/img/mon-09.webp",
     "ts": "2:12",
     "start_s": 132,
     "link": null,
@@ -213,7 +212,7 @@ const PRODUCTS = [
   {
     "n": 10,
     "name": "Dép lông thỏ trắng",
-    "img": "assets/img/mon-10.webp",
+    "img": "/assets/img/mon-10.webp",
     "ts": "2:28",
     "start_s": 148,
     "link": "https://thuydeal.site/sBE",
@@ -222,7 +221,7 @@ const PRODUCTS = [
   {
     "n": 11,
     "name": "Áo cardigan len hồng cổ ren",
-    "img": "assets/img/mon-11.webp",
+    "img": "/assets/img/mon-11.webp",
     "ts": "2:44",
     "start_s": 164,
     "link": "https://thuydeal.site/PqD",
@@ -231,7 +230,7 @@ const PRODUCTS = [
   {
     "n": 12,
     "name": "Set vo trắng họa tiết nơ chấm bi",
-    "img": "assets/img/mon-12.webp",
+    "img": "/assets/img/mon-12.webp",
     "ts": "3:00",
     "start_s": 180,
     "link": "https://thuydeal.site/taM",
@@ -240,7 +239,7 @@ const PRODUCTS = [
   {
     "n": 13,
     "name": "Túi xách denim xanh phối dây da nâu charm sao",
-    "img": "assets/img/mon-13.webp",
+    "img": "/assets/img/mon-13.webp",
     "ts": "3:16",
     "start_s": 196,
     "link": "https://thuydeal.site/g9M",
@@ -249,7 +248,7 @@ const PRODUCTS = [
   {
     "n": 14,
     "name": "Áo len nữ thắt bím mềm mại ấm áp thu đông cổ đứng",
-    "img": "assets/img/mon-14.webp",
+    "img": "/assets/img/mon-14.webp",
     "ts": "3:32",
     "start_s": 212,
     "link": "https://thuydeal.site/s4u",
@@ -258,7 +257,7 @@ const PRODUCTS = [
   {
     "n": 15,
     "name": "Giày lười Mary Jane trắng",
-    "img": "assets/img/mon-15.webp",
+    "img": "/assets/img/mon-15.webp",
     "ts": "3:48",
     "start_s": 228,
     "link": "https://thuydeal.site/VWv",
@@ -267,7 +266,7 @@ const PRODUCTS = [
   {
     "n": 16,
     "name": "Bộ 3 kẹp tóc càng cua hoạt hình",
-    "img": "assets/img/mon-16.webp",
+    "img": "/assets/img/mon-16.webp",
     "ts": "4:04",
     "start_s": 244,
     "link": "https://thuydeal.site/6xU",
