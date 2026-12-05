@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>145 món xinh trên TikTok | Anniee Diary</title>
+<meta name="description" content="145 món thời trang và đồ xinh trong các video TikTok của Anniee Diary. Tìm tên món là thấy ngay link mua trên Shopee.">
+<meta property="og:title" content="145 món xinh trên TikTok | Anniee Diary">
+<meta property="og:description" content="Tìm đúng món bạn thích trong video TikTok, bấm là tới chỗ mua trên Shopee.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --pink: #ff5c8a; --pink-dark: #e8437a; --pink-soft: #fff0f5;
+    --pink-pale: #ffe4ee; --ink: #3d2b33; --muted: #8a6d78;
+    --card: #ffffff; --line: #ffd3e2; --gold: #c9a227;
+  }
+  body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--pink-soft); color: var(--ink); line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 48px; }
+
+  /* Hero */
+  .hero { background: linear-gradient(180deg, #ffffff 0%, #fff2f6 55%, #ffe3ee 100%);
+    color: var(--ink); border-radius: 0 0 28px 28px; padding: 26px 20px 24px;
+    text-align: center; border: 1px solid var(--line); border-top: none; }
+  .hero .brand { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--pink-dark); font-weight: 700; }
+  .hero h1 { font-size: 26px; line-height: 1.3; margin: 10px 0 6px; font-weight: 800; color: #c2255c; }
+  .hero p { font-size: 14.5px; color: var(--muted); }
+  .hero .tiktok-btn { display: inline-block; margin-top: 14px; background: #000; color: #fff;
+    font-weight: 800; font-size: 14.5px; padding: 11px 20px; border-radius: 999px; text-decoration: none; }
+  .hero .meta { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+  /* How it works */
+  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 10px; text-align: center; font-size: 13px; }
+  .step b { display: block; font-size: 20px; margin-bottom: 2px; }
+  .step span { color: var(--muted); font-size: 12.5px; }
+
+  /* Sticky toolbar */
+  .toolbar { position: sticky; top: 0; z-index: 20; background: var(--pink-soft);
+    padding: 12px 0 8px; }
+  .search { width: 100%; padding: 12px 16px; font-size: 16px; border-radius: 999px;
+    border: 2px solid var(--line); background: #fff; outline: none; color: var(--ink); }
+  .search:focus { border-color: var(--pink); }
+  .count { font-size: 13px; color: var(--muted); padding: 8px 4px 0; }
+
+  /* Product grid */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: box-shadow .2s, border-color .2s; cursor: pointer; }
+  .card.flash { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,92,138,.45); }
+  .thumb { position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: var(--pink-pale); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badge { position: absolute; top: 8px; left: 8px; background: var(--pink);
+    color: #fff; font-weight: 800; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
+  .watch { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,.65);
+    color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    border: none; cursor: pointer; }
+  .body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .name { font-size: 14px; font-weight: 700; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .price { font-size: 15px; font-weight: 800; color: var(--pink-dark); }
+  .price small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .buy { margin-top: auto; width: 100%; border: none; background: var(--pink);
+    color: #fff; font-weight: 800; font-size: 14.5px; padding: 10px 0; border-radius: 12px;
+    cursor: pointer; }
+  .buy:active { background: var(--pink-dark); }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted);
+    padding: 30px 10px; font-size: 14.5px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; line-height: 1.7; }
+  footer b { color: var(--pink-dark); }
+  footer a { color: var(--pink-dark); font-weight: 700; }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: #3d2b33; color: #fff; font-size: 14px; padding: 12px 18px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+    max-width: 92vw; text-align: center; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">Anniee Diary · Annie's World ♡</div>
+    <h1>145 món xinh trên TikTok</h1>
+    <p>Thích món nào, gõ tên món là thấy ngay link mua trên Shopee.</p>
+    <a class="tiktok-btn" href="https://www.tiktok.com/@tthuy3326" target="_blank" rel="noopener">Xem kênh TikTok @tthuy3326 ♪</a>
+    <div class="meta">Video đã đăng 30/11 – 04/12/2026 · Cập nhật mỗi ngày khi có video mới</div>
+  </header>
+
+  <section class="steps">
+    <div class="step"><b>1️⃣</b><span>Tìm món bạn thích</span></div>
+    <div class="step"><b>2️⃣</b><span>Bấm Mua ngay để tới Shopee</span></div>
+    <div class="step"><b>3️⃣</b><span>Bấm ▶ để xem lại video TikTok</span></div>
+  </section>
+
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Tìm món: gõ số (vd 7) hoặc tên món…" autocomplete="off">
+    <div class="count" id="count"></div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    Mua qua link ở đây là ủng hộ kênh <b>Anniee Diary</b> đó ạ ♡<br>
+    Giá và ưu đãi theo giá Shopee tại thời điểm bạn mở link.<br>
+    <a href="/">Xem video tổng hợp trên YouTube →</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [
+  {
+    "n": 1,
+    "name": "Giày Mary Jane hồng bông nơ gót vuông",
+    "img": "/assets/img/tiktok-001.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713650242201095442",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/x3c",
+    "price": "89.100₫"
+  },
+  {
+    "n": 2,
+    "name": "Túi xách nhung đỏ rượu phối dây thắt lưng",
+    "img": "/assets/img/tiktok-002.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713786175021944070",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 3,
+    "name": "Giày slingback trắng kem nơ hồng gót vuông",
+    "img": "/assets/img/tiktok-003.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713809370504613172",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/2pm",
+    "price": "226.800₫"
+  },
+  {
+    "n": 4,
+    "name": "Dép xỏ ngón gấu nâu",
+    "img": "/assets/img/tiktok-004.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713832569221025031",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/dLc",
+    "price": "63.200–79.200₫"
+  },
+  {
+    "n": 5,
+    "name": "Set túi xách và guốc caro",
+    "img": "/assets/img/tiktok-005.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713855769413700916",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 6,
+    "name": "Túi xách nhung đen phối dây thắt lưng",
+    "img": "/assets/img/tiktok-006.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713878963592105237",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/JOX",
+    "price": "119.844₫"
+  },
+  {
+    "n": 7,
+    "name": "Giày cao gót bạc nơ hồng dây chéo",
+    "img": "/assets/img/tiktok-007.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713874641588210964",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/Op2",
+    "price": "298.347₫"
+  },
+  {
+    "n": 8,
+    "name": "Giày Mary Jane nơ trắng",
+    "img": "/assets/img/tiktok-008.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713875553815760148",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/jTj",
+    "price": "264.600₫"
+  },
+  {
+    "n": 9,
+    "name": "Cốc thủy tinh họa tiết nơ nhiều màu",
+    "img": "/assets/img/tiktok-009.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713902154834103604",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/sa4",
+    "price": "49.000₫"
+  },
+  {
+    "n": 10,
+    "name": "Túi xách tay màu hồng pastel",
+    "img": "/assets/img/tiktok-010.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713876744603749653",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 11,
+    "name": "Bộ 6 ốp lưng điện thoại hồng kèm giá đỡ",
+    "img": "/assets/img/tiktok-011.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713877136259419412",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 12,
+    "name": "Giày Mary Jane đen nơ trắng đế dày",
+    "img": "/assets/img/tiktok-012.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713925416196672788",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 13,
+    "name": "Nồi màu kem có nắp họa tiết cơm",
+    "img": "/assets/img/tiktok-013.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713877582810270997",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 14,
+    "name": "Bộ 6 ốp lưng điện thoại thỏ Miffy hồng",
+    "img": "/assets/img/tiktok-014.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713878372765469953",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 15,
+    "name": "Túi xách hồng phối dây da báo charm sao",
+    "img": "/assets/img/tiktok-015.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713949531653639444",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 16,
+    "name": "Bát thủy tinh có chân họa tiết táo",
+    "img": "/assets/img/tiktok-016.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713878749716024596",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 17,
+    "name": "Dép sục ô chấm bi nơ ren",
+    "img": "/assets/img/tiktok-017.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713879586177633557",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/TXH",
+    "price": "139.000₫"
+  },
+  {
+    "n": 18,
+    "name": "Dép lông thỏ trắng",
+    "img": "/assets/img/tiktok-018.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713971793345727752",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/sBE",
+    "price": "189.000₫"
+  },
+  {
+    "n": 19,
+    "name": "Hộp đựng khăn giấy hình pho mai vàng",
+    "img": "/assets/img/tiktok-019.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713881635132853524",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/cov",
+    "price": "258.228₫"
+  },
+  {
+    "n": 20,
+    "name": "Giày búp bê chấm bi nơ đen trắng",
+    "img": "/assets/img/tiktok-020.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713882567857982740",
+    "date": "2026-11-30",
+    "link": "https://thuydeal.site/yPU",
+    "price": "109.000₫"
+  },
+  {
+    "n": 21,
+    "name": "Bộ kẹp tóc bấm hồng nhiều kiểu (5 vỉ)",
+    "img": "/assets/img/tiktok-021.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713883305543765268",
+    "date": "2026-11-30",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 22,
+    "name": "Áo cardigan len hồng cổ ren",
+    "img": "/assets/img/tiktok-022.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714134153591016712",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/PqD",
+    "price": "265.000₫"
+  },
+  {
+    "n": 23,
+    "name": "Giày slingback ngọc trai nơ",
+    "img": "/assets/img/tiktok-023.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713880022955625748",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 24,
+    "name": "Bộ cốc sứ kèm đĩa hoạ tiết nơ hồng",
+    "img": "/assets/img/tiktok-024.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713880930129022229",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/I4d",
+    "price": "69.000₫"
+  },
+  {
+    "n": 25,
+    "name": "Set vo trắng họa tiết nơ chấm bi",
+    "img": "/assets/img/tiktok-025.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714157323001826580",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/taM",
+    "price": "225.000–385.000₫"
+  },
+  {
+    "n": 26,
+    "name": "Thùng rác đạp chân màu kem hình chó",
+    "img": "/assets/img/tiktok-026.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713883840468765973",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 27,
+    "name": "Giày búp bê ngọc trai",
+    "img": "/assets/img/tiktok-027.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713884911815478548",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/pK7",
+    "price": "139.000₫"
+  },
+  {
+    "n": 28,
+    "name": "Túi xách denim xanh phối dây da nâu charm sao",
+    "img": "/assets/img/tiktok-028.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714180486100290824",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/g9M",
+    "price": "144.000₫"
+  },
+  {
+    "n": 29,
+    "name": "Dép kẹp trắng chấm bi ô Hello Kitty",
+    "img": "/assets/img/tiktok-029.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713885496774053140",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/xbe",
+    "price": "30.000₫"
+  },
+  {
+    "n": 30,
+    "name": "Bộ kẹp tóc bấm hồng pastel nhiều kiểu",
+    "img": "/assets/img/tiktok-030.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713886344048594196",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/8Oc",
+    "price": "26.000₫"
+  },
+  {
+    "n": 31,
+    "name": "Áo len nữ thắt bím mềm mại ấm áp thu đông cổ đứng",
+    "img": "/assets/img/tiktok-031.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714203694991936769",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/s4u",
+    "price": "279.000₫"
+  },
+  {
+    "n": 32,
+    "name": "Quần ống rộng vàng nhạt in Hello Kitty",
+    "img": "/assets/img/tiktok-032.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713887272629947668",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 33,
+    "name": "Hộp đựng trứng họa tiết hoạt hình",
+    "img": "/assets/img/tiktok-033.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713887881437236500",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 34,
+    "name": "Giày lười Mary Jane trắng",
+    "img": "/assets/img/tiktok-034.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714226909118237972",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/VWv",
+    "price": "510.000₫"
+  },
+  {
+    "n": 35,
+    "name": "Bộ kẹp tóc bấm pastel nhiều kiểu",
+    "img": "/assets/img/tiktok-035.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713888801524944148",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 36,
+    "name": "Áo khoác jean thêu hoa viền hồng",
+    "img": "/assets/img/tiktok-036.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713891167280221461",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 37,
+    "name": "Bộ 3 kẹp tóc càng cua hoạt hình",
+    "img": "/assets/img/tiktok-037.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714250062687243538",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/6xU",
+    "price": "58.335₫"
+  },
+  {
+    "n": 38,
+    "name": "Giày búp bê đỏ nơ",
+    "img": "/assets/img/tiktok-038.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713892576440438068",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 39,
+    "name": "Bát sứ trắng họa tiết táo mèo",
+    "img": "/assets/img/tiktok-039.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713893701281418497",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 40,
+    "name": "Túi đeo chéo denim xanh nhạt phối dây thắt lưng",
+    "img": "/assets/img/tiktok-040.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714273255598705940",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 41,
+    "name": "Bộ kẹp tóc vàng hoạt hình nhiều mẫu",
+    "img": "/assets/img/tiktok-041.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713895092347571476",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 42,
+    "name": "Đồng hồ báo thức điện tử khung gỗ",
+    "img": "/assets/img/tiktok-042.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713896171068083477",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 43,
+    "name": "Bộ bát đĩa sứ hồng họa tiết nơ",
+    "img": "/assets/img/tiktok-043.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714296476851113224",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/FWd",
+    "price": "228.999₫"
+  },
+  {
+    "n": 44,
+    "name": "Bộ bát đĩa sứ chấm bi nhiều màu",
+    "img": "/assets/img/tiktok-044.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713896640452611348",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 45,
+    "name": "Bộ pijama áo quần dài hoạ tiết tim đỏ",
+    "img": "/assets/img/tiktok-045.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713897086705487125",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/Stl",
+    "price": "166.999₫"
+  },
+  {
+    "n": 46,
+    "name": "Dép sục Mary Jane hình mèo màu vàng",
+    "img": "/assets/img/tiktok-046.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714320243677547796",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/j7j",
+    "price": "253.800₫"
+  },
+  {
+    "n": 47,
+    "name": "Vớ ren trắng nơ đỏ",
+    "img": "/assets/img/tiktok-047.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713898160011119924",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/4At",
+    "price": "35.000₫"
+  },
+  {
+    "n": 48,
+    "name": "Túi xách hồng nơ charm ngọc trai",
+    "img": "/assets/img/tiktok-048.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713899413046840577",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 49,
+    "name": "Túi xách nhung xanh đậm phối dây thắt lưng",
+    "img": "/assets/img/tiktok-049.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714342900024364295",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 50,
+    "name": "Đồng hồ treo tường tròn viền nâu",
+    "img": "/assets/img/tiktok-050.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713900795455884564",
+    "date": "2026-12-01",
+    "link": "https://thuydeal.site/0Uw",
+    "price": "120.000₫"
+  },
+  {
+    "n": 51,
+    "name": "Bộ tất cổ ngắn trắng thêu hoa nơ",
+    "img": "/assets/img/tiktok-051.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713902611161828660",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 52,
+    "name": "Túi xách hồng dây xích nơ ngọc trai",
+    "img": "/assets/img/tiktok-052.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713904258352942356",
+    "date": "2026-12-01",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 53,
+    "name": "Dép Guốc trắng quai vai khóa vàng",
+    "img": "/assets/img/tiktok-053.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714505361792748820",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 54,
+    "name": "Giày Mary Jane ngọc trai",
+    "img": "/assets/img/tiktok-054.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713904622733200661",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 55,
+    "name": "Túi xách denim Hello Kitty dáng trong",
+    "img": "/assets/img/tiktok-055.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713905004532337940",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/LG1",
+    "price": "109.000₫"
+  },
+  {
+    "n": 56,
+    "name": "Giày cao gót quai hậu trắng",
+    "img": "/assets/img/tiktok-056.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714528353063079220",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 57,
+    "name": "Bộ ví gập mini nhiều màu pastel",
+    "img": "/assets/img/tiktok-057.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713905359433387270",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/idj",
+    "price": "42.000₫"
+  },
+  {
+    "n": 58,
+    "name": "Túi xách eo vai nắp gập màu kem",
+    "img": "/assets/img/tiktok-058.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713905729404407060",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 59,
+    "name": "Ví hồng in hình mèo kem móc khóa",
+    "img": "/assets/img/tiktok-059.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714551565440388373",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 60,
+    "name": "Túi xách trắng nơ lớn dây xích",
+    "img": "/assets/img/tiktok-060.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713924302843809042",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 61,
+    "name": "Cặp kẹp tóc bấm caro xanh nơ hồng",
+    "img": "/assets/img/tiktok-061.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7713924850552786194",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/uF8",
+    "price": "49.000₫"
+  },
+  {
+    "n": 62,
+    "name": "Túi xách xám bạc nắp gập khóa nơ",
+    "img": "/assets/img/tiktok-062.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714574626956823815",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 63,
+    "name": "Giày Mary Jane đen nơ hồng đế dày",
+    "img": "/assets/img/tiktok-063.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714172076826840321",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/q8p",
+    "price": "319.000₫"
+  },
+  {
+    "n": 64,
+    "name": "Túi xách trắng nơ tím",
+    "img": "/assets/img/tiktok-064.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714172537164303634",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 65,
+    "name": "Áo cardigan len họa tiết nốt nhạc hoạt hình dễ thương",
+    "img": "/assets/img/tiktok-065.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714597903074856199",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 66,
+    "name": "Giày Mary Jane bạc đế dày đính nơ",
+    "img": "/assets/img/tiktok-066.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714173189277961524",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/1d9",
+    "price": "833.806₫"
+  },
+  {
+    "n": 67,
+    "name": "Cặp kẹp tóc ngôi sao Hello Kitty",
+    "img": "/assets/img/tiktok-067.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714173842901503239",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/k7M",
+    "price": "134.892₫"
+  },
+  {
+    "n": 68,
+    "name": "Túi đeo vai xám nhạt dây thắt nút",
+    "img": "/assets/img/tiktok-068.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714621105020980532",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 69,
+    "name": "Gấu bông chim cánh cụt đeo yếm caro",
+    "img": "/assets/img/tiktok-069.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714174549671120136",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/suw",
+    "price": "329.000₫"
+  },
+  {
+    "n": 70,
+    "name": "Bộ bát sứ kem họa tiết quả chuối",
+    "img": "/assets/img/tiktok-070.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714175113951710472",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/Fmy",
+    "price": "23.000₫"
+  },
+  {
+    "n": 71,
+    "name": "Áo len cardigan đen vân thùng nơ trắng",
+    "img": "/assets/img/tiktok-071.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714644553860680978",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/WZc",
+    "price": "200.000₫"
+  },
+  {
+    "n": 72,
+    "name": "Cặp kẹp tóc trái tim mèo hồng",
+    "img": "/assets/img/tiktok-072.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714175827704892690",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 73,
+    "name": "Gấu bông heo hồng hình cá",
+    "img": "/assets/img/tiktok-073.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714176610340998407",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/jz0",
+    "price": "258.999₫"
+  },
+  {
+    "n": 74,
+    "name": "Guốc nữ gót vuông be nơ lót hoa",
+    "img": "/assets/img/tiktok-074.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714667528370572565",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 75,
+    "name": "Túi đeo vai vàng",
+    "img": "/assets/img/tiktok-075.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714177127079316744",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 76,
+    "name": "Túi xách trắng nơ hồng quai xoắn",
+    "img": "/assets/img/tiktok-076.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714177974102248722",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 77,
+    "name": "Giày búp bê nơ trắng",
+    "img": "/assets/img/tiktok-077.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714690975888657684",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 78,
+    "name": "Cốc giữ nhiệt kem gấu tay cầm",
+    "img": "/assets/img/tiktok-078.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714179143839042824",
+    "date": "2026-12-02",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 79,
+    "name": "Thu bông thỏ trắng tai dài sao vàng",
+    "img": "/assets/img/tiktok-079.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714208541237611783",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/HqY",
+    "price": "50.000₫"
+  },
+  {
+    "n": 80,
+    "name": "Giày Mary Jane đen bông viền hồng nơ",
+    "img": "/assets/img/tiktok-080.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714713938700668181",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/Lhz",
+    "price": "199.000₫"
+  },
+  {
+    "n": 81,
+    "name": "Cốc sứ thỏ hoa tulip hồng",
+    "img": "/assets/img/tiktok-081.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714209490408721682",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/n8t",
+    "price": "270.000₫"
+  },
+  {
+    "n": 82,
+    "name": "Giày búp bê hồng nude mũi vuông nơ",
+    "img": "/assets/img/tiktok-082.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714294015868292360",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/J7e",
+    "price": "289.000₫"
+  },
+  {
+    "n": 83,
+    "name": "Dép bông Hello Kitty hồng",
+    "img": "/assets/img/tiktok-083.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714295027064720641",
+    "date": "2026-12-02",
+    "link": "https://thuydeal.site/1v0",
+    "price": "216.000₫"
+  },
+  {
+    "n": 84,
+    "name": "Bình giữ nhiệt họa tiết thỏ có quai xách",
+    "img": "/assets/img/tiktok-084.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714876235658038580",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 85,
+    "name": "Thu bông hồng đội mũ lưỡi trai",
+    "img": "/assets/img/tiktok-085.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714295679513971986",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 86,
+    "name": "Dép xỏ ngón nơ trắng đế nâu",
+    "img": "/assets/img/tiktok-086.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714296303861206273",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/ZCI",
+    "price": "154.100₫"
+  },
+  {
+    "n": 87,
+    "name": "Kẹp tóc hoa nam canh họa tiết hồng",
+    "img": "/assets/img/tiktok-087.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714899317772782849",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/HIn",
+    "price": "7.210₫"
+  },
+  {
+    "n": 88,
+    "name": "Dép bánh mì Kuromi tím đế cao",
+    "img": "/assets/img/tiktok-088.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714296821417381128",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 89,
+    "name": "Dép lê nữ màu hồng nơ trắng",
+    "img": "/assets/img/tiktok-089.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714297426839964935",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 90,
+    "name": "Bình giữ nhiệt hồng kèm móc charm",
+    "img": "/assets/img/tiktok-090.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714922735570341172",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/Oug",
+    "price": "299.000₫"
+  },
+  {
+    "n": 91,
+    "name": "Dép lê quai chữ H màu kem",
+    "img": "/assets/img/tiktok-091.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714298054874123528",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/dHU",
+    "price": "129.000₫"
+  },
+  {
+    "n": 92,
+    "name": "Dép mules xanh nhạt viền ren đính nơ",
+    "img": "/assets/img/tiktok-092.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714298890870066439",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/8pb",
+    "price": "275.000₫"
+  },
+  {
+    "n": 93,
+    "name": "Bát sứ hai quai hồng hình thỏ đầu",
+    "img": "/assets/img/tiktok-093.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714945952418762004",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/41T",
+    "price": "225.000₫"
+  },
+  {
+    "n": 94,
+    "name": "Giày Mary Jane đế dày hoa đen",
+    "img": "/assets/img/tiktok-094.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714578923337583892",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/9c2",
+    "price": "139.000₫"
+  },
+  {
+    "n": 95,
+    "name": "Dép xỏ ngón nâu gắn thỏ bông trắng",
+    "img": "/assets/img/tiktok-095.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714579942478073109",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 96,
+    "name": "Bốt trắng đế cao ngôi sao",
+    "img": "/assets/img/tiktok-096.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714969031006031111",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 97,
+    "name": "Dép lê quai nhún nude ICONIC",
+    "img": "/assets/img/tiktok-097.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714580891565034773",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 98,
+    "name": "Quần ống rộng trắng họa tiết nơ đen",
+    "img": "/assets/img/tiktok-098.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714581803348151572",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/wye",
+    "price": "110.000₫"
+  },
+  {
+    "n": 99,
+    "name": "Ví Hello Kitty khóa bam màu kem hồng",
+    "img": "/assets/img/tiktok-099.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714991627391094068",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 100,
+    "name": "Giày búp bê ô viền ren nơ",
+    "img": "/assets/img/tiktok-100.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714582479373438228",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/a8h",
+    "price": "417.000₫"
+  },
+  {
+    "n": 101,
+    "name": "Giày Mary Jane vàng nơ to",
+    "img": "/assets/img/tiktok-101.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714583120942501140",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/0ul",
+    "price": "320.760₫"
+  },
+  {
+    "n": 102,
+    "name": "Bình giữ nhiệt hồng ống hút quai xách",
+    "img": "/assets/img/tiktok-102.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715015417491737908",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/VCw",
+    "price": "156.750₫"
+  },
+  {
+    "n": 103,
+    "name": "Dép quai ngang GUESS trắng kem",
+    "img": "/assets/img/tiktok-103.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714583760334998805",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 104,
+    "name": "Giày búp bê nâu viền trắng đính nơ",
+    "img": "/assets/img/tiktok-104.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714584458216656148",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 105,
+    "name": "Áo len trễ vai dáng rộng cài cúc cách điệu",
+    "img": "/assets/img/tiktok-105.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715038712270245127",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/TUX",
+    "price": "295.000₫"
+  },
+  {
+    "n": 106,
+    "name": "Dép bông Hello Kitty dâu tây màu trắng",
+    "img": "/assets/img/tiktok-106.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714585133566659861",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 107,
+    "name": "Dụng cụ bào thái rau củ đa năng",
+    "img": "/assets/img/tiktok-107.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714585781200833793",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/pll",
+    "price": "49.000₫"
+  },
+  {
+    "n": 108,
+    "name": "Giày búp bê slingback kem nơ đen",
+    "img": "/assets/img/tiktok-108.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715061899636788501",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 109,
+    "name": "Dép lê quai chu H màu hồng",
+    "img": "/assets/img/tiktok-109.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714665035431152914",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 110,
+    "name": "Giày Mary Jane bạc đen đính ngọc trai",
+    "img": "/assets/img/tiktok-110.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714665983016832263",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/f2E",
+    "price": "239.000₫"
+  },
+  {
+    "n": 111,
+    "name": "Bình giữ nhiệt thỏ đỏ dây đeo",
+    "img": "/assets/img/tiktok-111.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715085077671054613",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 112,
+    "name": "Dép lông hình ong vàng",
+    "img": "/assets/img/tiktok-112.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714666470159994113",
+    "date": "2026-12-03",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 113,
+    "name": "Giày búp bê Mary Jane hồng chấm bi",
+    "img": "/assets/img/tiktok-113.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714667198819601671",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/2wh",
+    "price": "200.000₫"
+  },
+  {
+    "n": 114,
+    "name": "Set kẹp tóc lông xù xanh hồng cute",
+    "img": "/assets/img/tiktok-114.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714667753696660754",
+    "date": "2026-12-03",
+    "link": "https://thuydeal.site/HCK",
+    "price": "46.200₫"
+  },
+  {
+    "n": 115,
+    "name": "Ví nữ trắng họa tiết mèo hoa nhí",
+    "img": "/assets/img/tiktok-115.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715247411316264200",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 116,
+    "name": "Giày búp bê hồng satin quai nơ",
+    "img": "/assets/img/tiktok-116.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714668560601173266",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 117,
+    "name": "Giày búp bê nude bóng mũi vuông thắt nơ",
+    "img": "/assets/img/tiktok-117.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714669246944496903",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/0Qu",
+    "price": "730.000₫"
+  },
+  {
+    "n": 118,
+    "name": "Giày Mary Jane chấm bi",
+    "img": "/assets/img/tiktok-118.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715270623005609224",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/oTh",
+    "price": "285.000₫"
+  },
+  {
+    "n": 119,
+    "name": "Giày búp bê bạc nơ hồng quai ngang",
+    "img": "/assets/img/tiktok-119.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714670002292460818",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 120,
+    "name": "Giày Mary Jane mũi đen đính ngọc",
+    "img": "/assets/img/tiktok-120.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714670663625133320",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/efP",
+    "price": "290.000₫"
+  },
+  {
+    "n": 121,
+    "name": "Dép xỏ ngón chấm bi gắn thu bông",
+    "img": "/assets/img/tiktok-121.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715293809197747457",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 122,
+    "name": "Túi eo vai vàng kem đính charm cute",
+    "img": "/assets/img/tiktok-122.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714671387599801608",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 123,
+    "name": "Giày búp bê trắng mũi đen thắt nơ",
+    "img": "/assets/img/tiktok-123.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714949606592777490",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/7p9",
+    "price": "535.000₫"
+  },
+  {
+    "n": 124,
+    "name": "Bình giữ nhiệt xanh tay cầm nắp vàng",
+    "img": "/assets/img/tiktok-124.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715316701457288456",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 125,
+    "name": "Áo cardigan len trắng đính nơ đen",
+    "img": "/assets/img/tiktok-125.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714950247125880071",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/QO5",
+    "price": "1.053.000₫"
+  },
+  {
+    "n": 126,
+    "name": "Tất trắng cổ ngắn thêu hình dễ thương",
+    "img": "/assets/img/tiktok-126.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714950958832176392",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/gWf",
+    "price": "10.000₫"
+  },
+  {
+    "n": 127,
+    "name": "Bộ ô ngu hai dày sọc hồng",
+    "img": "/assets/img/tiktok-127.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715340990386621704",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/yoI",
+    "price": "438.000₫"
+  },
+  {
+    "n": 128,
+    "name": "Giày slingback mũi nhọn nơ nâu kem",
+    "img": "/assets/img/tiktok-128.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714951737441848583",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/clL",
+    "price": "415.000₫"
+  },
+  {
+    "n": 129,
+    "name": "Giày búp bê ô viền ren nơ",
+    "img": "/assets/img/tiktok-129.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714952315601505544",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/wiT",
+    "price": "105.000₫"
+  },
+  {
+    "n": 130,
+    "name": "Túi eo vai vàng Hello Kitty quai nhung",
+    "img": "/assets/img/tiktok-130.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715363372673387784",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/9Ez",
+    "price": "95.000₫"
+  },
+  {
+    "n": 131,
+    "name": "Giày Mary Jane mũi đen",
+    "img": "/assets/img/tiktok-131.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714953044546391303",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/hkq",
+    "price": "285.000₫"
+  },
+  {
+    "n": 132,
+    "name": "Dép sục màu kem hình mèo dễ thương",
+    "img": "/assets/img/tiktok-132.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714953457043590407",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 133,
+    "name": "Bình giữ nhiệt ống hút hồng nơ hoa",
+    "img": "/assets/img/tiktok-133.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715386615178251521",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/r3B",
+    "price": "635.000₫"
+  },
+  {
+    "n": 134,
+    "name": "Giày sneaker Puma Speedcat đen phối hồng",
+    "img": "/assets/img/tiktok-134.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714953976210263304",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/fL6",
+    "price": "705.000₫"
+  },
+  {
+    "n": 135,
+    "name": "Áo trẻ vai xanh nhạt đính nơ bướm",
+    "img": "/assets/img/tiktok-135.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714954570643885319",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/dGF",
+    "price": "69.000₫"
+  },
+  {
+    "n": 136,
+    "name": "Dép cao gót hồng viền ren nơ",
+    "img": "/assets/img/tiktok-136.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715409810010819860",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/jT1",
+    "price": "356.250₫"
+  },
+  {
+    "n": 137,
+    "name": "Bát sứ hồng họa tiết nơ có nắp",
+    "img": "/assets/img/tiktok-137.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7714955038669458740",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/chp",
+    "price": "174.000₫"
+  },
+  {
+    "n": 138,
+    "name": "Giày sneaker Puma đen phối hồng",
+    "img": "/assets/img/tiktok-138.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715037507271904519",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 139,
+    "name": "Dép Crocs trắng gắn charm",
+    "img": "/assets/img/tiktok-139.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715433034559900948",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/TZY",
+    "price": "455.000₫"
+  },
+  {
+    "n": 140,
+    "name": "Hũ sứ hình heo hồng",
+    "img": "/assets/img/tiktok-140.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715037970348117256",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 141,
+    "name": "Tô sứ hồng họa tiết nơ có nắp",
+    "img": "/assets/img/tiktok-141.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715038352629714183",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/hLq",
+    "price": "156.888₫"
+  },
+  {
+    "n": 142,
+    "name": "Giày búp bê thắt nơ có chấm bi",
+    "img": "/assets/img/tiktok-142.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715456157514550529",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/3vL",
+    "price": "292.000₫"
+  },
+  {
+    "n": 143,
+    "name": "Thìa gốm pastel hình ngôi sao dễ thương",
+    "img": "/assets/img/tiktok-143.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715038800900115730",
+    "date": "2026-12-04",
+    "link": null,
+    "price": null
+  },
+  {
+    "n": 144,
+    "name": "Giày sneaker hồng Hello Kitty dây nơ",
+    "img": "/assets/img/tiktok-144.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715039262579657992",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/1Xa",
+    "price": "152.500₫"
+  },
+  {
+    "n": 145,
+    "name": "Bộ đồ kem họa tiết sao xanh",
+    "img": "/assets/img/tiktok-145.webp",
+    "tiktok": "https://www.tiktok.com/@tthuy3326/video/7715039941998234898",
+    "date": "2026-12-04",
+    "link": "https://thuydeal.site/4Zw",
+    "price": "200.000₫"
+  }
+];
+
+const grid = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const searchEl = document.getElementById("search");
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
+
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+}
+
+// Tìm không cần dấu: "guong" vẫn ra "gương", "ao len" ra "áo len".
+function norm(s) {
+  return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+}
+
+function render(list) {
+  grid.innerHTML = "";
+  countEl.textContent = "Đang hiển thị " + list.length + "/" + PRODUCTS.length + " món";
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty">Không tìm thấy món này, bạn thử từ khác nhé ♡</div>';
+    return;
+  }
+  list.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.id = "mon-" + p.n;
+    card.innerHTML =
+      '<div class="thumb">' +
+        '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
+        '<span class="badge">Món ' + p.n + '</span>' +
+        '<button class="watch" type="button" title="Xem video TikTok">▶ TikTok</button>' +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="name">' + p.name + '</div>' +
+        '<div class="price">' + (p.price ? p.price : '<small>Giá tốt trên Shopee</small>') + '</div>' +
+        '<button class="buy" type="button">Mua ngay ♡</button>' +
+      '</div>';
+    card.querySelector(".watch").addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.open(p.tiktok, "_blank");
+    });
+    const goBuy = () => {
+      if (p.link) window.open(p.link, "_blank");
+      else toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
+    };
+    card.querySelector(".buy").addEventListener("click", (e) => { e.stopPropagation(); goBuy(); });
+    card.addEventListener("click", goBuy);
+    grid.appendChild(card);
+  });
+}
+
+function applyFilter() {
+  const q = norm(searchEl.value.trim());
+  let list = PRODUCTS;
+  if (q) {
+    const asNum = parseInt(q, 10);
+    list = PRODUCTS.filter(p => {
+      if (!isNaN(asNum) && String(p.n) === q) return true;
+      return norm(p.name).includes(q);
+    });
+  }
+  render(list);
+}
+
+searchEl.addEventListener("input", applyFilter);
+render(PRODUCTS);
+</script>
+</body>
+</html>
