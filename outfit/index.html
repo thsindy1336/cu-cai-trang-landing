@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>103 món try-on trên TikTok | Anniee Diary</title>
-<meta name="description" content="103 món thời trang trong các video try-on của Anniee Diary. Tìm tên món là thấy ngay link mua trên Shopee.">
-<meta property="og:title" content="103 món try-on trên TikTok | Anniee Diary">
-<meta property="og:description" content="Tìm đúng món bạn thích trong video try-on, bấm là tới chỗ mua trên Shopee.">
+<title>Annie's Picks · 103 món outfit | Anniee Diary</title>
+<meta name="description" content="Gợi ý đồ cute mình đang dùng ♡ Tìm tên món là thấy ngay link mua trên Shopee.">
+<meta property="og:title" content="Annie's Picks · 103 món outfit | Anniee Diary">
+<meta property="og:description" content="Tìm đúng món bạn thích, bấm là tới chỗ mua trên Shopee.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,21 +20,23 @@
     --card: #ffffff; --line: #ffd3e2; --gold: #c9a227;
   }
   body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--pink-soft); color: var(--ink); line-height: 1.5; }
+    background: linear-gradient(180deg, #fff7fa 0%, #ffeef5 45%, #ffe2ee 100%);
+    background-attachment: fixed; color: var(--ink); line-height: 1.5; }
   a { color: inherit; }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 48px; }
 
-  /* Hero */
-  .hero { background: linear-gradient(180deg, #ffffff 0%, #fff2f6 55%, #ffe3ee 100%);
-    color: var(--ink); border-radius: 0 0 28px 28px; padding: 26px 20px 24px;
+  /* Hero — cute pink room background, light overlay so text stays readable */
+  .hero { background: linear-gradient(rgba(255,255,255,.42), rgba(255,240,245,.60)),
+      url(/assets/img/hero-cute.webp) center 32%/cover;
+    color: var(--ink); border-radius: 0 0 28px 28px; padding: 34px 20px 26px;
     text-align: center; border: 1px solid var(--line); border-top: none; }
-  .hero .brand { font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--pink-dark); font-weight: 700; }
-  .hero h1 { font-size: 26px; line-height: 1.3; margin: 10px 0 6px; font-weight: 800; color: #c2255c; }
-  .hero p { font-size: 14.5px; color: var(--muted); }
-  .hero .tiktok-btn { display: inline-block; margin-top: 14px; background: #000; color: #fff;
-    font-weight: 800; font-size: 14.5px; padding: 11px 20px; border-radius: 999px; text-decoration: none; }
-  .hero .meta { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .hero h1 { font-family: 'Dancing Script', cursive; font-size: 46px; line-height: 1.15;
+    margin: 4px 0 2px; font-weight: 700; color: #d6336c;
+    text-shadow: 0 2px 0 #fff, 0 0 22px rgba(255,255,255,.95); }
+  .hero p { font-size: 15px; color: #8a4a63; font-weight: 600; }
+  .hero .divider { color: var(--pink); font-size: 13px; letter-spacing: .3em; margin-top: 8px; }
+  .hero .meta { margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .hero .note { margin-top: 10px; font-size: 13.5px; color: var(--pink-dark); font-weight: 700; }
 
   /* How it works */
   .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
@@ -48,11 +53,20 @@
   .search:focus { border-color: var(--pink); }
   .count { font-size: 13px; color: var(--muted); padding: 8px 4px 0; }
 
+  /* Section pill */
+  .sec-pill { text-align: center; margin: 20px 0 2px; }
+  .sec-pill span.pill { display: inline-block; font-family: 'Dancing Script', cursive;
+    font-size: 27px; font-weight: 700; color: #d6336c; background: #fff;
+    border: 2px solid #ffc2d9; border-radius: 999px; padding: 5px 26px;
+    box-shadow: 0 4px 14px rgba(255,92,138,.18); }
+  .sec-pill .star { color: #e8b64c; font-size: 17px; vertical-align: middle; }
+
   /* Product grid */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
   @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
     overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 6px 18px rgba(255,92,138,.12);
     transition: box-shadow .2s, border-color .2s; cursor: pointer; }
   .card.flash { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,92,138,.45); }
   .thumb { position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: var(--pink-pale); }
@@ -62,19 +76,23 @@
   .body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
   .name { font-size: 14px; font-weight: 700; line-height: 1.35;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .air { font-size: 12.5px; color: var(--muted); }
-  .price { font-size: 15px; font-weight: 800; color: var(--pink-dark); }
+  .price { font-size: 16.5px; font-weight: 900; color: var(--pink-dark); }
   .price small { font-size: 12px; color: var(--muted); font-weight: 500; }
   .buy { margin-top: auto; width: 100%; border: none; background: var(--pink);
-    color: #fff; font-weight: 800; font-size: 14.5px; padding: 10px 0; border-radius: 12px;
+    color: #fff; font-weight: 800; font-size: 15px; padding: 12px 0; border-radius: 12px;
     cursor: pointer; }
   .buy:active { background: var(--pink-dark); }
   .empty { grid-column: 1 / -1; text-align: center; color: var(--muted);
     padding: 30px 10px; font-size: 14.5px; }
 
-  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; line-height: 1.7; }
-  footer b { color: var(--pink-dark); }
-  footer a { color: var(--pink-dark); font-weight: 700; }
+  /* Cute footer strip */
+  .cute-footer { background: url(/assets/img/footer-cute.webp) center/cover;
+    margin-top: 30px; }
+  .cute-footer .foot-inner { background: rgba(255,245,249,.84);
+    padding: 22px 16px 26px; text-align: center; color: var(--muted);
+    font-size: 12.5px; line-height: 1.7; }
+  .cute-footer b { color: var(--pink-dark); }
+  .cute-footer a { color: var(--pink-dark); font-weight: 700; }
 
   /* Toast */
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
@@ -87,17 +105,17 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="brand">Anniee Diary · Annie's World ♡</div>
-    <h1>103 món try-on trên TikTok</h1>
-    <p>Thích món nào, gõ tên món là thấy ngay link mua trên Shopee.</p>
-    <a class="tiktok-btn" href="https://www.tiktok.com/@tthuy3326" target="_blank" rel="noopener">Xem kênh TikTok @tthuy3326 ♪</a>
-    <div class="meta">Video try-on lên sóng 09/12 – 15/12/2026 · 103 món · Mỗi Reels là 1 video try-on</div>
+    <h1>Annie's Picks ♡</h1>
+    <p>Gợi ý đồ cute mình đang dùng ♡</p>
+    <div class="divider">— ♡ —</div>
+    <div class="meta">103 món · Mua trực tiếp trên Shopee</div>
+    <div class="note">Bấm Mua ngay để sang Shopee — link đã rút gọn, mua như bình thường ♡</div>
   </header>
 
   <section class="steps">
     <div class="step"><b>1️⃣</b><span>Tìm món bạn thích</span></div>
     <div class="step"><b>2️⃣</b><span>Bấm Mua ngay để tới Shopee</span></div>
-    <div class="step"><b>3️⃣</b><span>Món lên sóng TikTok từ 9/12</span></div>
+    <div class="step"><b>3️⃣</b><span>Chọn size/màu rồi đặt hàng</span></div>
   </section>
 
   <div class="toolbar">
@@ -105,15 +123,19 @@
     <div class="count" id="count"></div>
   </div>
 
-  <main class="grid" id="grid"></main>
+  <div class="sec-pill"><span class="star">✦</span> <span class="pill">Sản phẩm gợi ý ♡</span> <span class="star">✦</span></div>
 
-  <footer>
+  <main id="list"></main>
+</div>
+
+<footer class="cute-footer">
+  <div class="foot-inner">
     Mua qua link ở đây là ủng hộ kênh <b>Anniee Diary</b> đó ạ ♡<br>
     Giá và ưu đãi theo giá Shopee tại thời điểm bạn mở link.<br>
-    <a href="/tiktok/">Xem 145 món unbox trên TikTok →</a><br>
+    <a href="/tiktok/">Xem 145 món unbox →</a><br>
     <a href="/">Xem video tổng hợp trên YouTube →</a>
-  </footer>
-</div>
+  </div>
+</footer>
 
 <div class="toast" id="toast"></div>
 
@@ -123,9 +145,6 @@ const PRODUCTS = [
     "n": 1,
     "name": "Áo trắng trễ vai chân váy denim",
     "img": "/assets/img/tryon-001.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 08:00",
     "link": "https://thuydeal.site/sUa2",
     "price": "265.000₫"
   },
@@ -133,9 +152,6 @@ const PRODUCTS = [
     "n": 2,
     "name": "Áo chấm bi trắng chân váy chấm bi",
     "img": "/assets/img/tryon-002.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 10:00",
     "link": "https://thuydeal.site/QQE",
     "price": "509.000₫"
   },
@@ -143,9 +159,6 @@ const PRODUCTS = [
     "n": 3,
     "name": "Váy kem trễ vai ren",
     "img": "/assets/img/tryon-003.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 12:00",
     "link": "https://thuydeal.site/t6e",
     "price": "520.000₫"
   },
@@ -153,9 +166,6 @@ const PRODUCTS = [
     "n": 4,
     "name": "Áo mèo hồng chân váy hồng xếp ly",
     "img": "/assets/img/tryon-004.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 14:00",
     "link": "https://thuydeal.site/Okt",
     "price": "189.999₫"
   },
@@ -163,9 +173,6 @@ const PRODUCTS = [
     "n": 5,
     "name": "Áo corset đen chân váy chấm bi trắng",
     "img": "/assets/img/tryon-005.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 16:00",
     "link": "https://thuydeal.site/rqX",
     "price": "199.571₫"
   },
@@ -173,9 +180,6 @@ const PRODUCTS = [
     "n": 6,
     "name": "Áo ren trắng cổ yếm chân váy đen xếp ly",
     "img": "/assets/img/tryon-006.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 18:00",
     "link": "https://thuydeal.site/qbZ",
     "price": "139.000₫"
   },
@@ -183,9 +187,6 @@ const PRODUCTS = [
     "n": 7,
     "name": "Áo corset kem chân váy trắng xếp ly",
     "img": "/assets/img/tryon-007.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 20:00",
     "link": "https://thuydeal.site/OLT",
     "price": "600.000₫"
   },
@@ -193,9 +194,6 @@ const PRODUCTS = [
     "n": 8,
     "name": "Áo thủy thủ trắng hồng chân váy hồng bèo",
     "img": "/assets/img/tryon-008.webp",
-    "tiktok": null,
-    "date": "2026-12-09",
-    "air": "9/12 22:00",
     "link": "https://thuydeal.site/66k",
     "price": "445.000₫"
   },
@@ -203,9 +201,6 @@ const PRODUCTS = [
     "n": 9,
     "name": "Váy hồng tweed nơ trắng",
     "img": "/assets/img/tryon-009.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 08:00",
     "link": "https://thuydeal.site/xCM",
     "price": "355.000₫"
   },
@@ -213,9 +208,6 @@ const PRODUCTS = [
     "n": 10,
     "name": "Váy đỏ đô nơ kem",
     "img": "/assets/img/tryon-010.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 10:00",
     "link": "https://thuydeal.site/kRx",
     "price": "230.000₫"
   },
@@ -223,9 +215,6 @@ const PRODUCTS = [
     "n": 11,
     "name": "Áo vang nhạt chân váy ren trắng",
     "img": "/assets/img/tryon-011.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 12:00",
     "link": "https://thuydeal.site/9na",
     "price": "65.000₫"
   },
@@ -233,9 +222,6 @@ const PRODUCTS = [
     "n": 12,
     "name": "Áo ren xanh lá chân váy voan xanh",
     "img": "/assets/img/tryon-012.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 14:00",
     "link": "https://thuydeal.site/lNe",
     "price": "590.000₫"
   },
@@ -243,9 +229,6 @@ const PRODUCTS = [
     "n": 13,
     "name": "Váy hồng nơ ngực",
     "img": "/assets/img/tryon-013.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 16:00",
     "link": "https://thuydeal.site/8Cv",
     "price": "400.000₫"
   },
@@ -253,9 +236,6 @@ const PRODUCTS = [
     "n": 14,
     "name": "Áo cổ yếm xanh nhạt chân váy xòe",
     "img": "/assets/img/tryon-014.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 18:00",
     "link": "https://thuydeal.site/wJp",
     "price": "229.055₫"
   },
@@ -263,9 +243,6 @@ const PRODUCTS = [
     "n": 15,
     "name": "Váy hoa trắng tay phồng",
     "img": "/assets/img/tryon-015.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 20:00",
     "link": "https://thuydeal.site/GTV",
     "price": "540.000₫"
   },
@@ -273,9 +250,6 @@ const PRODUCTS = [
     "n": 16,
     "name": "Váy caro xanh xam nơ kem",
     "img": "/assets/img/tryon-016.webp",
-    "tiktok": null,
-    "date": "2026-12-10",
-    "air": "10/12 22:00",
     "link": "https://thuydeal.site/gQr",
     "price": "399.000₫"
   },
@@ -283,9 +257,6 @@ const PRODUCTS = [
     "n": 17,
     "name": "Váy xanh dương hoa nổi",
     "img": "/assets/img/tryon-017.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 08:00",
     "link": "https://thuydeal.site/ENZ",
     "price": "2.100.000₫"
   },
@@ -293,9 +264,6 @@ const PRODUCTS = [
     "n": 18,
     "name": "Váy sọc hồng trắng",
     "img": "/assets/img/tryon-018.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 10:00",
     "link": "https://thuydeal.site/pSk",
     "price": "170.000₫"
   },
@@ -303,9 +271,6 @@ const PRODUCTS = [
     "n": 19,
     "name": "Váy ren trắng tay ngắn",
     "img": "/assets/img/tryon-019.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 12:00",
     "link": "https://thuydeal.site/ejd",
     "price": "3.800.000₫"
   },
@@ -313,9 +278,6 @@ const PRODUCTS = [
     "n": 20,
     "name": "Váy chấm bi trắng viền đen",
     "img": "/assets/img/tryon-020.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 14:00",
     "link": "https://thuydeal.site/uTX",
     "price": "414.000₫"
   },
@@ -323,9 +285,6 @@ const PRODUCTS = [
     "n": 21,
     "name": "Váy cổ yếm xanh xam",
     "img": "/assets/img/tryon-021.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 16:00",
     "link": "https://thuydeal.site/SsD",
     "price": "385.000₫"
   },
@@ -333,9 +292,6 @@ const PRODUCTS = [
     "n": 22,
     "name": "Váy caro xanh dương nơ trắng",
     "img": "/assets/img/tryon-022.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 18:00",
     "link": "https://thuydeal.site/OMx",
     "price": "145.327₫"
   },
@@ -343,9 +299,6 @@ const PRODUCTS = [
     "n": 23,
     "name": "Váy hồng chấm bi viền đen",
     "img": "/assets/img/tryon-023.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 20:00",
     "link": "https://thuydeal.site/JEM",
     "price": "520.000₫"
   },
@@ -353,9 +306,6 @@ const PRODUCTS = [
     "n": 24,
     "name": "Váy kem cổ yếm bèo tầng",
     "img": "/assets/img/tryon-024.webp",
-    "tiktok": null,
-    "date": "2026-12-11",
-    "air": "11/12 22:00",
     "link": "https://thuydeal.site/2GP",
     "price": "750.000₫"
   },
@@ -363,9 +313,6 @@ const PRODUCTS = [
     "n": 25,
     "name": "Váy chấm bi kem hoa vai",
     "img": "/assets/img/tryon-025.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 08:00",
     "link": "https://thuydeal.site/Ts4",
     "price": "224.000₫"
   },
@@ -373,9 +320,6 @@ const PRODUCTS = [
     "n": 26,
     "name": "Váy chấm bi trắng quây",
     "img": "/assets/img/tryon-026.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 08:45",
     "link": "https://thuydeal.site/9R0",
     "price": "240.000₫"
   },
@@ -383,9 +327,6 @@ const PRODUCTS = [
     "n": 27,
     "name": "Váy caro đỏ tay phồng",
     "img": "/assets/img/tryon-027.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 09:30",
     "link": "https://thuydeal.site/EFe",
     "price": "230.000₫"
   },
@@ -393,9 +334,6 @@ const PRODUCTS = [
     "n": 28,
     "name": "Váy caro nâu cổ bé",
     "img": "/assets/img/tryon-028.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 10:15",
     "link": "https://thuydeal.site/JRU",
     "price": "624.000₫"
   },
@@ -403,9 +341,6 @@ const PRODUCTS = [
     "n": 29,
     "name": "Váy kem thêu lỗ cổ v",
     "img": "/assets/img/tryon-029.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 11:00",
     "link": "https://thuydeal.site/Pep",
     "price": "439.000₫"
   },
@@ -413,9 +348,6 @@ const PRODUCTS = [
     "n": 30,
     "name": "Áo caro đen trắng chân váy bèo",
     "img": "/assets/img/tryon-030.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 11:45",
     "link": null,
     "price": null
   },
@@ -423,9 +355,6 @@ const PRODUCTS = [
     "n": 31,
     "name": "Áo caro xam trễ vai chân váy nâu xếp ly",
     "img": "/assets/img/tryon-031.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 12:30",
     "link": "https://thuydeal.site/NSp",
     "price": "358.868₫"
   },
@@ -433,9 +362,6 @@ const PRODUCTS = [
     "n": 32,
     "name": "Áo đen chân váy trắng ren dài",
     "img": "/assets/img/tryon-032.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 13:15",
     "link": "https://thuydeal.site/OHi",
     "price": "164.000₫"
   },
@@ -443,9 +369,6 @@ const PRODUCTS = [
     "n": 33,
     "name": "Áo len hồng nơ chân váy trắng",
     "img": "/assets/img/tryon-033.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 14:00",
     "link": "https://thuydeal.site/s7x",
     "price": "220.000₫"
   },
@@ -453,9 +376,6 @@ const PRODUCTS = [
     "n": 34,
     "name": "Áo ren hoa chân váy jean",
     "img": "/assets/img/tryon-034.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 14:45",
     "link": "https://thuydeal.site/cSH",
     "price": "420.000₫"
   },
@@ -463,9 +383,6 @@ const PRODUCTS = [
     "n": 35,
     "name": "Áo trắng bèo corset hồng bèo",
     "img": "/assets/img/tryon-035.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 15:30",
     "link": "https://thuydeal.site/S1z",
     "price": "65.000₫"
   },
@@ -473,9 +390,6 @@ const PRODUCTS = [
     "n": 36,
     "name": "Áo vang nhạt chân váy jean xếp ly",
     "img": "/assets/img/tryon-036.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 16:15",
     "link": "https://thuydeal.site/PSx",
     "price": "149.000₫"
   },
@@ -483,9 +397,6 @@ const PRODUCTS = [
     "n": 37,
     "name": "Chân váy corset kem xếp ly ren",
     "img": "/assets/img/tryon-037.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 17:00",
     "link": "https://thuydeal.site/dNr",
     "price": "149.000₫"
   },
@@ -493,9 +404,6 @@ const PRODUCTS = [
     "n": 38,
     "name": "Set áo bandeau ren vang short trắng",
     "img": "/assets/img/tryon-038.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 17:45",
     "link": "https://thuydeal.site/wRu",
     "price": "679.000₫"
   },
@@ -503,9 +411,6 @@ const PRODUCTS = [
     "n": 39,
     "name": "Set áo caro quần short jean",
     "img": "/assets/img/tryon-039.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 18:30",
     "link": "https://thuydeal.site/mLp",
     "price": "144.000₫"
   },
@@ -513,9 +418,6 @@ const PRODUCTS = [
     "n": 40,
     "name": "Set áo khoác bé váy bé",
     "img": "/assets/img/tryon-040.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 19:15",
     "link": "https://thuydeal.site/feO",
     "price": "640.000₫"
   },
@@ -523,9 +425,6 @@ const PRODUCTS = [
     "n": 41,
     "name": "Set áo quần short ren trắng",
     "img": "/assets/img/tryon-041.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 20:00",
     "link": "https://thuydeal.site/QE2",
     "price": "315.000₫"
   },
@@ -533,9 +432,6 @@ const PRODUCTS = [
     "n": 42,
     "name": "Set áo ren trắng short tweed đen",
     "img": "/assets/img/tryon-042.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 20:45",
     "link": "https://thuydeal.site/4W2",
     "price": "750.000₫"
   },
@@ -543,9 +439,6 @@ const PRODUCTS = [
     "n": 43,
     "name": "Set áo trắng chân váy chấm bi",
     "img": "/assets/img/tryon-043.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 21:30",
     "link": "https://thuydeal.site/3Oo",
     "price": "411.568₫"
   },
@@ -553,9 +446,6 @@ const PRODUCTS = [
     "n": 44,
     "name": "Set corset chân váy hoa kem",
     "img": "/assets/img/tryon-044.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 22:15",
     "link": "https://thuydeal.site/1UA",
     "price": "395.000₫"
   },
@@ -563,9 +453,6 @@ const PRODUCTS = [
     "n": 45,
     "name": "Set corset đen nơ trắng chân váy xếp ly",
     "img": "/assets/img/tryon-045.webp",
-    "tiktok": null,
-    "date": "2026-12-12",
-    "air": "12/12 23:00",
     "link": "https://thuydeal.site/V8E",
     "price": "199.571₫"
   },
@@ -573,9 +460,6 @@ const PRODUCTS = [
     "n": 46,
     "name": "Set corset trắng ren chân váy voan bèo trắng",
     "img": "/assets/img/tryon-046.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 08:00",
     "link": "https://thuydeal.site/q7V",
     "price": "798.000₫"
   },
@@ -583,9 +467,6 @@ const PRODUCTS = [
     "n": 47,
     "name": "Set hồng corset chân váy áo khoác",
     "img": "/assets/img/tryon-047.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 08:45",
     "link": "https://thuydeal.site/Spn",
     "price": "482.000₫"
   },
@@ -593,9 +474,6 @@ const PRODUCTS = [
     "n": 48,
     "name": "Set trắng trễ vai hoa chân váy ngắn",
     "img": "/assets/img/tryon-048.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 09:30",
     "link": "https://thuydeal.site/JHn",
     "price": "235.000₫"
   },
@@ -603,9 +481,6 @@ const PRODUCTS = [
     "n": 49,
     "name": "Váy corset hồng voan phồng",
     "img": "/assets/img/tryon-049.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 10:15",
     "link": "https://thuydeal.site/a8R",
     "price": "366.000₫"
   },
@@ -613,9 +488,6 @@ const PRODUCTS = [
     "n": 50,
     "name": "Váy da hơi hồng satin dài",
     "img": "/assets/img/tryon-050.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 11:00",
     "link": "https://thuydeal.site/V9H",
     "price": "898.560₫"
   },
@@ -623,9 +495,6 @@ const PRODUCTS = [
     "n": 51,
     "name": "Váy denim corset",
     "img": "/assets/img/tryon-051.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 11:45",
     "link": "https://thuydeal.site/5FR",
     "price": "169.000₫"
   },
@@ -633,9 +502,6 @@ const PRODUCTS = [
     "n": 52,
     "name": "Váy hồng corset voan",
     "img": "/assets/img/tryon-052.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 12:30",
     "link": "https://thuydeal.site/ubp",
     "price": "782.140₫"
   },
@@ -643,9 +509,6 @@ const PRODUCTS = [
     "n": 53,
     "name": "Váy hồng nhung nơ to",
     "img": "/assets/img/tryon-053.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 13:15",
     "link": "https://thuydeal.site/NWy",
     "price": "255.000₫"
   },
@@ -653,9 +516,6 @@ const PRODUCTS = [
     "n": 54,
     "name": "Váy hồng nơ satin",
     "img": "/assets/img/tryon-054.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 14:00",
     "link": "https://thuydeal.site/N67",
     "price": "769.000₫"
   },
@@ -663,9 +523,6 @@ const PRODUCTS = [
     "n": 55,
     "name": "Váy hồng voan xếp ly",
     "img": "/assets/img/tryon-055.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 14:45",
     "link": "https://thuydeal.site/6ei",
     "price": "420.000₫"
   },
@@ -673,9 +530,6 @@ const PRODUCTS = [
     "n": 56,
     "name": "Váy ren trắng nơ satin to",
     "img": "/assets/img/tryon-056.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 15:30",
     "link": "https://thuydeal.site/fzC",
     "price": "870.000₫"
   },
@@ -683,9 +537,6 @@ const PRODUCTS = [
     "n": 57,
     "name": "Váy ren trắng treo moc",
     "img": "/assets/img/tryon-057.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 16:15",
     "link": "https://thuydeal.site/q89",
     "price": "325.000₫"
   },
@@ -693,9 +544,6 @@ const PRODUCTS = [
     "n": 58,
     "name": "Váy satin kem hai tầng công chúa",
     "img": "/assets/img/tryon-058.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 17:00",
     "link": "https://thuydeal.site/d8o",
     "price": "1.350.000₫"
   },
@@ -703,9 +551,6 @@ const PRODUCTS = [
     "n": 59,
     "name": "Váy satin xanh lỗ",
     "img": "/assets/img/tryon-059.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 17:45",
     "link": "https://thuydeal.site/Koo",
     "price": "350.000₫"
   },
@@ -713,9 +558,6 @@ const PRODUCTS = [
     "n": 60,
     "name": "Váy tím nhạt bèo",
     "img": "/assets/img/tryon-060.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 18:30",
     "link": "https://thuydeal.site/fho",
     "price": "1.304.000₫"
   },
@@ -723,9 +565,6 @@ const PRODUCTS = [
     "n": 61,
     "name": "Váy trắng nơ hồng",
     "img": "/assets/img/tryon-061.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 19:15",
     "link": "https://thuydeal.site/D6d",
     "price": "260.000₫"
   },
@@ -733,9 +572,6 @@ const PRODUCTS = [
     "n": 62,
     "name": "Váy trắng xếp ly nơ đen",
     "img": "/assets/img/tryon-062.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 20:00",
     "link": "https://thuydeal.site/Sfe",
     "price": "790.000₫"
   },
@@ -743,9 +579,6 @@ const PRODUCTS = [
     "n": 63,
     "name": "Váy xam corset cuc chân váy bèo",
     "img": "/assets/img/tryon-063.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 20:45",
     "link": "https://thuydeal.site/LSe",
     "price": "515.000₫"
   },
@@ -753,9 +586,6 @@ const PRODUCTS = [
     "n": 64,
     "name": "Set áo hai dây caro đen trắng chân váy jean ngắn",
     "img": "/assets/img/tryon-064.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 21:30",
     "link": "https://thuydeal.site/VO8",
     "price": "320.000₫"
   },
@@ -763,9 +593,6 @@ const PRODUCTS = [
     "n": 65,
     "name": "Set áo caro đỏ bèo vai quần short jean",
     "img": "/assets/img/tryon-065.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 22:15",
     "link": "https://thuydeal.site/pGC",
     "price": "255.000₫"
   },
@@ -773,9 +600,6 @@ const PRODUCTS = [
     "n": 66,
     "name": "Set áo hồng cổ V nơ to quần short jean",
     "img": "/assets/img/tryon-066.webp",
-    "tiktok": null,
-    "date": "2026-12-13",
-    "air": "13/12 23:00",
     "link": "https://thuydeal.site/8lq",
     "price": "199.000₫"
   },
@@ -783,9 +607,6 @@ const PRODUCTS = [
     "n": 67,
     "name": "Set áo hồng tay phồng chân váy jean xếp ly",
     "img": "/assets/img/tryon-067.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 08:00",
     "link": "https://thuydeal.site/W5Z",
     "price": "280.000₫"
   },
@@ -793,9 +614,6 @@ const PRODUCTS = [
     "n": 68,
     "name": "Set áo xanh nhạt tay phồng viền ren quần short kem",
     "img": "/assets/img/tryon-068.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 08:45",
     "link": "https://thuydeal.site/oMK",
     "price": "550.000₫"
   },
@@ -803,9 +621,6 @@ const PRODUCTS = [
     "n": 69,
     "name": "Váy trắng chấm bi đen hai dây nơ ngực bèo tầng",
     "img": "/assets/img/tryon-069.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 09:30",
     "link": "https://thuydeal.site/DC5",
     "price": "475.000₫"
   },
@@ -813,9 +628,6 @@ const PRODUCTS = [
     "n": 70,
     "name": "Váy xanh lá chấm bi trắng hai dây bèo",
     "img": "/assets/img/tryon-070.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 10:15",
     "link": "https://thuydeal.site/jsQ",
     "price": "600.000₫"
   },
@@ -823,9 +635,6 @@ const PRODUCTS = [
     "n": 71,
     "name": "Váy trắng chấm bi đen hai dây bèo tầng xòe",
     "img": "/assets/img/tryon-071.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 11:00",
     "link": "https://thuydeal.site/4VP",
     "price": "375.000₫"
   },
@@ -833,9 +642,6 @@ const PRODUCTS = [
     "n": 72,
     "name": "Váy xanh nhạt hai dây viền ren bèo",
     "img": "/assets/img/tryon-072.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 11:45",
     "link": "https://thuydeal.site/uNq",
     "price": "189.000₫"
   },
@@ -843,9 +649,6 @@ const PRODUCTS = [
     "n": 73,
     "name": "Váy xanh nhạt ren tay phồng cổ vuông",
     "img": "/assets/img/tryon-073.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 12:30",
     "link": "https://thuydeal.site/6Qk",
     "price": "476.280₫"
   },
@@ -853,9 +656,6 @@ const PRODUCTS = [
     "n": 74,
     "name": "Váy hồng nhạt chấm bi tay bồng cổ vuông",
     "img": "/assets/img/tryon-074.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 13:15",
     "link": "https://thuydeal.site/uh5",
     "price": "547.068₫"
   },
@@ -863,9 +663,6 @@ const PRODUCTS = [
     "n": 75,
     "name": "Váy trắng chấm bi đen hai dây nơ bèo xòe",
     "img": "/assets/img/tryon-075.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 14:00",
     "link": "https://thuydeal.site/4VP",
     "price": "375.000₫"
   },
@@ -873,9 +670,6 @@ const PRODUCTS = [
     "n": 76,
     "name": "Váy trắng chấm bi đen sát nách bèo tầng",
     "img": "/assets/img/tryon-076.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 14:45",
     "link": "https://thuydeal.site/QIN",
     "price": "518.000₫"
   },
@@ -883,9 +677,6 @@ const PRODUCTS = [
     "n": 77,
     "name": "Váy đỏ rượu caro sát nách bèo tầng",
     "img": "/assets/img/tryon-077.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 15:30",
     "link": "https://thuydeal.site/5az",
     "price": "195.000₫"
   },
@@ -893,9 +684,6 @@ const PRODUCTS = [
     "n": 78,
     "name": "Váy vàng caro thắt đai eo bèo tầng",
     "img": "/assets/img/tryon-078.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 16:15",
     "link": "https://thuydeal.site/90o",
     "price": "440.000₫"
   },
@@ -903,9 +691,6 @@ const PRODUCTS = [
     "n": 79,
     "name": "Set áo vàng caro hai dây chân váy bèo tầng",
     "img": "/assets/img/tryon-079.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 17:00",
     "link": "https://thuydeal.site/7NA",
     "price": "299.000₫"
   },
@@ -913,9 +698,6 @@ const PRODUCTS = [
     "n": 80,
     "name": "Váy vàng caro lệch vai bèo tầng",
     "img": "/assets/img/tryon-080.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 17:45",
     "link": "https://thuydeal.site/ahI",
     "price": "300.000₫"
   },
@@ -923,9 +705,6 @@ const PRODUCTS = [
     "n": 81,
     "name": "Set áo vàng ren nơ vai quần short kem",
     "img": "/assets/img/tryon-081.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 18:30",
     "link": "https://thuydeal.site/SJF",
     "price": "200.000₫"
   },
@@ -933,9 +712,6 @@ const PRODUCTS = [
     "n": 82,
     "name": "Set áo xanh caro bèo vai quần short trắng",
     "img": "/assets/img/tryon-082.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 19:15",
     "link": "https://thuydeal.site/AEB",
     "price": "145.000₫"
   },
@@ -943,9 +719,6 @@ const PRODUCTS = [
     "n": 83,
     "name": "Set áo hồng caro tay bồng quần short jean rách",
     "img": "/assets/img/tryon-083.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 20:00",
     "link": "https://thuydeal.site/pX5",
     "price": "346.250₫"
   },
@@ -953,9 +726,6 @@ const PRODUCTS = [
     "n": 84,
     "name": "Set áo hồng caro quây chân váy jean thêu",
     "img": "/assets/img/tryon-084.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 20:45",
     "link": "https://thuydeal.site/b0Q",
     "price": "700.000₫"
   },
@@ -963,9 +733,6 @@ const PRODUCTS = [
     "n": 85,
     "name": "Set áo hoa ren corset chân váy jean xếp ly",
     "img": "/assets/img/tryon-085.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 21:30",
     "link": "https://thuydeal.site/3l2",
     "price": "939.000₫"
   },
@@ -973,9 +740,6 @@ const PRODUCTS = [
     "n": 86,
     "name": "Set áo yếm jean chân váy jean xếp ly",
     "img": "/assets/img/tryon-086.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 22:15",
     "link": "https://thuydeal.site/aXv",
     "price": "477.000₫"
   },
@@ -983,9 +747,6 @@ const PRODUCTS = [
     "n": 87,
     "name": "Váy hoa hai dây nơ xanh lá bèo",
     "img": "/assets/img/tryon-087.webp",
-    "tiktok": null,
-    "date": "2026-12-14",
-    "air": "14/12 23:00",
     "link": "https://thuydeal.site/eoa",
     "price": "120.000₫"
   },
@@ -993,9 +754,6 @@ const PRODUCTS = [
     "n": 88,
     "name": "Váy xanh đậm hoa trắng hai dây cổ đổ",
     "img": "/assets/img/tryon-088.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 08:00",
     "link": "https://thuydeal.site/fUx",
     "price": "120.000₫"
   },
@@ -1003,9 +761,6 @@ const PRODUCTS = [
     "n": 89,
     "name": "Váy xanh lá hoa đen cổ V hai dây",
     "img": "/assets/img/tryon-089.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 08:45",
     "link": "https://thuydeal.site/wQe",
     "price": "1.050.000₫"
   },
@@ -1013,9 +768,6 @@ const PRODUCTS = [
     "n": 90,
     "name": "Váy xanh đậm cổ V viền đá",
     "img": "/assets/img/tryon-090.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 09:30",
     "link": "https://thuydeal.site/OWj",
     "price": "190.000₫"
   },
@@ -1023,9 +775,6 @@ const PRODUCTS = [
     "n": 91,
     "name": "Váy xanh caro bèo vai cổ vuông",
     "img": "/assets/img/tryon-091.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 10:15",
     "link": "https://thuydeal.site/tYt",
     "price": "405.840₫"
   },
@@ -1033,9 +782,6 @@ const PRODUCTS = [
     "n": 92,
     "name": "Váy đỏ caro hai dây dây rút ngực",
     "img": "/assets/img/tryon-092.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 11:00",
     "link": "https://thuydeal.site/Vq9",
     "price": "250.000₫"
   },
@@ -1043,9 +789,6 @@ const PRODUCTS = [
     "n": 93,
     "name": "Set áo len móc hoa quần short len đỏ",
     "img": "/assets/img/tryon-093.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 11:45",
     "link": "https://thuydeal.site/hkh",
     "price": "399.000₫"
   },
@@ -1053,9 +796,6 @@ const PRODUCTS = [
     "n": 94,
     "name": "Set áo yếm kem sọc nơ đen chân váy đen",
     "img": "/assets/img/tryon-094.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 12:30",
     "link": "https://thuydeal.site/7oc",
     "price": "400.000₫"
   },
@@ -1063,9 +803,6 @@ const PRODUCTS = [
     "n": 95,
     "name": "Váy hoa vàng nhạt khoác ren trắng",
     "img": "/assets/img/tryon-095.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 13:15",
     "link": "https://thuydeal.site/1oV",
     "price": "376.000₫"
   },
@@ -1073,9 +810,6 @@ const PRODUCTS = [
     "n": 96,
     "name": "Set áo khoác vàng chân váy đen bồng",
     "img": "/assets/img/tryon-096.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 14:00",
     "link": "https://thuydeal.site/gbl",
     "price": "179.000₫"
   },
@@ -1083,9 +817,6 @@ const PRODUCTS = [
     "n": 97,
     "name": "Váy trắng ren hoa khoác hồng",
     "img": "/assets/img/tryon-097.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 14:45",
     "link": "https://thuydeal.site/ZES",
     "price": "299.000₫"
   },
@@ -1093,9 +824,6 @@ const PRODUCTS = [
     "n": 98,
     "name": "Set áo thun trắng in hình chân váy jean xếp ly",
     "img": "/assets/img/tryon-098.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 15:30",
     "link": "https://thuydeal.site/yHN",
     "price": "799.999₫"
   },
@@ -1103,9 +831,6 @@ const PRODUCTS = [
     "n": 99,
     "name": "Váy hoa vàng nhạt nơ hồng khoác ren trắng",
     "img": "/assets/img/tryon-099.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 16:15",
     "link": "https://thuydeal.site/A84",
     "price": "1.200.000₫"
   },
@@ -1113,9 +838,6 @@ const PRODUCTS = [
     "n": 100,
     "name": "Set áo quây vàng sọc quần short vàng sao biển",
     "img": "/assets/img/tryon-100.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 17:00",
     "link": "https://thuydeal.site/3MJ",
     "price": "250.000₫"
   },
@@ -1123,9 +845,6 @@ const PRODUCTS = [
     "n": 101,
     "name": "Váy trắng hoa xanh nhạt bèo cổ cao",
     "img": "/assets/img/tryon-101.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 17:45",
     "link": "https://thuydeal.site/Xom",
     "price": "589.000₫"
   },
@@ -1133,9 +852,6 @@ const PRODUCTS = [
     "n": 102,
     "name": "Váy xanh nhạt hoa trắng ren bèo cổ cao",
     "img": "/assets/img/tryon-102.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 18:30",
     "link": "https://thuydeal.site/QgU",
     "price": "590.000₫"
   },
@@ -1143,15 +859,12 @@ const PRODUCTS = [
     "n": 103,
     "name": "Váy hồng ren bèo tầng nơ",
     "img": "/assets/img/tryon-103.webp",
-    "tiktok": null,
-    "date": "2026-12-15",
-    "air": "15/12 19:15",
     "link": "https://thuydeal.site/Wn3",
     "price": "1.386.000₫"
   }
 ];
 
-const grid = document.getElementById("grid");
+const listEl = document.getElementById("list");
 const countEl = document.getElementById("count");
 const searchEl = document.getElementById("search");
 const toastEl = document.getElementById("toast");
@@ -1169,36 +882,45 @@ function norm(s) {
   return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 }
 
+function cardHTML(p) {
+  return '<article class="card" id="mon-' + p.n + '">' +
+    '<div class="thumb">' +
+      '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
+      '<span class="badge">Món ' + p.n + '</span>' +
+    '</div>' +
+    '<div class="body">' +
+      '<div class="name">' + p.name + '</div>' +
+      '<div class="price">' + (p.price ? p.price : '<small>Giá tốt trên Shopee</small>') + '</div>' +
+      '<button class="buy" type="button">Mua ngay ♡</button>' +
+    '</div></article>';
+}
+
+function bindCard(card, p) {
+  const goBuy = () => {
+    if (p.link) window.open(p.link, "_blank");
+    else toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
+  };
+  card.querySelector(".buy").addEventListener("click", (e) => { e.stopPropagation(); goBuy(); });
+  card.addEventListener("click", goBuy);
+}
+
 function render(list) {
-  grid.innerHTML = "";
+  listEl.innerHTML = "";
   countEl.textContent = "Đang hiển thị " + list.length + "/" + PRODUCTS.length + " món";
   if (!list.length) {
-    grid.innerHTML = '<div class="empty">Không tìm thấy món này, bạn thử từ khác nhé ♡</div>';
+    listEl.innerHTML = '<div class="empty">Không tìm thấy món này, bạn thử từ khác nhé ♡</div>';
     return;
   }
+  const g = document.createElement("div");
+  g.className = "grid";
   list.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "card";
-    card.id = "mon-" + p.n;
-    card.innerHTML =
-      '<div class="thumb">' +
-        '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
-        '<span class="badge">Món ' + p.n + '</span>' +
-      '</div>' +
-      '<div class="body">' +
-        '<div class="name">' + p.name + '</div>' +
-        (p.air ? '<div class="air">Lên sóng TikTok: ' + p.air + '</div>' : '') +
-        '<div class="price">' + (p.price ? p.price : '<small>Giá tốt trên Shopee</small>') + '</div>' +
-        '<button class="buy" type="button">Mua ngay ♡</button>' +
-      '</div>';
-    const goBuy = () => {
-      if (p.link) window.open(p.link, "_blank");
-      else toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
-    };
-    card.querySelector(".buy").addEventListener("click", (e) => { e.stopPropagation(); goBuy(); });
-    card.addEventListener("click", goBuy);
-    grid.appendChild(card);
+    const tmp = document.createElement("div");
+    tmp.innerHTML = cardHTML(p);
+    const card = tmp.firstChild;
+    bindCard(card, p);
+    g.appendChild(card);
   });
+  listEl.appendChild(g);
 }
 
 function applyFilter() {
