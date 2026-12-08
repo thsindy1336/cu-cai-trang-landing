@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Annie's Picks · 103 món outfit | Anniee Diary</title>
 <meta name="description" content="Gợi ý đồ cute mình đang dùng ♡ Tìm tên món là thấy ngay link mua trên Shopee.">
 <meta property="og:title" content="Annie's Picks · 103 món outfit | Anniee Diary">
@@ -10,865 +11,434 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z' fill='%23D96C98'/></svg>">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* ============ Design tokens (Annie's Picks v3) ============ */
   :root {
-    --pink: #ff5c8a; --pink-dark: #e8437a; --pink-soft: #fff0f5;
-    --pink-pale: #ffe4ee; --ink: #3d2b33; --muted: #8a6d78;
-    --card: #ffffff; --line: #ffd3e2; --gold: #c9a227;
+    --bg: #FFF8FA;
+    --surface: #FFFFFF;
+    --soft: #FCE4EC;
+    --pastel: #F4B8CF;
+    --lavender: #E8DDF5;
+    --accent: #D96C98;
+    --accent-deep: #B04A77;
+    --accent-hover: #A8436E;
+    --ink: #674B59;
+    --muted: #826B77;
+    --line: #F3D3DE;
+    --gold: #D9A441;
+    --shadow: 0 4px 16px rgba(176, 74, 119, .10);
+    --shadow-lift: 0 8px 24px rgba(176, 74, 119, .14);
+    --r-card: 18px;
+    --r-pill: 999px;
+    --r-btn: 12px;
+    --font-body: 'Quicksand', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-hand: 'Dancing Script', cursive;
+    --font-round: 'Baloo 2', 'Quicksand', -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
-  body { font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: linear-gradient(180deg, #fff7fa 0%, #ffeef5 45%, #ffe2ee 100%);
-    background-attachment: fixed; color: var(--ink); line-height: 1.5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
   a { color: inherit; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px 48px; }
+  :focus-visible { outline: 3px solid rgba(217, 108, 152, .45); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
+  @media (min-width: 1024px) { .wrap { padding: 0 24px 56px; } }
 
-  /* Hero — cute pink room background, light overlay so text stays readable */
-  .hero { background: linear-gradient(rgba(255,255,255,.42), rgba(255,240,245,.60)),
-      url(/assets/img/hero-cute.webp) center 32%/cover;
-    color: var(--ink); border-radius: 0 0 28px 28px; padding: 34px 20px 26px;
-    text-align: center; border: 1px solid var(--line); border-top: none; }
-  .hero h1 { font-family: 'Dancing Script', cursive; font-size: 46px; line-height: 1.15;
-    margin: 4px 0 2px; font-weight: 700; color: #d6336c;
-    text-shadow: 0 2px 0 #fff, 0 0 22px rgba(255,255,255,.95); }
-  .hero p { font-size: 15px; color: #8a4a63; font-weight: 600; }
-  .hero .divider { color: var(--pink); font-size: 13px; letter-spacing: .3em; margin-top: 8px; }
-  .hero .meta { margin-top: 10px; font-size: 13px; color: var(--muted); font-weight: 700; }
-  .hero .note { margin-top: 10px; font-size: 13.5px; color: var(--pink-dark); font-weight: 700; }
+  /* ============ Hero — compact, title rendered in HTML/CSS ============ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--soft);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(255, 248, 250, .30) 45%, rgba(255, 248, 250, .72) 100%),
+      url(/assets/img/hero-cute.webp);
+    background-position: center 30%;
+    background-size: cover;
+    border-radius: 0 0 24px 24px;
+    padding: 32px 20px 28px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: var(--font-hand);
+    font-size: clamp(34px, 9vw, 44px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--accent-deep);
+    text-shadow: 0 2px 0 rgba(255, 255, 255, .9), 0 0 24px rgba(255, 255, 255, .95);
+  }
+  .hero-sub { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 0 14px rgba(255, 255, 255, .95); }
+  .hero-caption { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 0 12px rgba(255, 255, 255, .95); }
+  .hero-deco {
+    position: absolute;
+    pointer-events: none;
+    animation: floaty 5s ease-in-out infinite alternate;
+  }
+  .hero-deco--a { top: 16px; left: 9%; width: 22px; height: 22px; }
+  .hero-deco--b { right: 8%; bottom: 14px; width: 16px; height: 16px; animation-delay: 1.2s; }
+  @keyframes floaty { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-5px) rotate(4deg); } }
 
-  /* How it works */
-  .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 12px 10px; text-align: center; font-size: 13px; }
-  .step b { display: block; font-size: 20px; margin-bottom: 2px; }
-  .step span { color: var(--muted); font-size: 12.5px; }
+  /* ============ Sticky search toolbar ============ */
+  .toolbar {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -16px;
+    padding: 12px 16px 10px;
+    background: rgba(255, 248, 250, .94);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 1024px) { .toolbar { margin: 0 -24px; padding: 12px 24px 10px; } }
+  .search-wrap { position: relative; }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 20px; height: 20px; color: var(--muted); pointer-events: none;
+  }
+  .search {
+    width: 100%; height: 48px;
+    padding: 0 48px 0 44px;
+    font-family: var(--font-body);
+    font-size: 16px; font-weight: 500;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-pill);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search::placeholder { color: var(--muted); opacity: 1; }
+  .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217, 108, 152, .18); }
+  input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+  .search-clear {
+    position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: none; border-radius: 50%;
+    color: var(--muted); cursor: pointer;
+  }
+  .search-clear:hover { color: var(--ink); background: var(--soft); }
+  .search-clear svg { width: 18px; height: 18px; }
+  .search-clear[hidden] { display: none; }
+  .count { padding: 8px 8px 0; font-size: 12px; font-weight: 500; color: var(--muted); }
 
-  /* Sticky toolbar */
-  .toolbar { position: sticky; top: 0; z-index: 20; background: var(--pink-soft);
-    padding: 12px 0 8px; }
-  .search { width: 100%; padding: 12px 16px; font-size: 16px; border-radius: 999px;
-    border: 2px solid var(--line); background: #fff; outline: none; color: var(--ink); }
-  .search:focus { border-color: var(--pink); }
-  .count { font-size: 13px; color: var(--muted); padding: 8px 4px 0; }
+  /* ============ Section title ============ */
+  .sec-title {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin: 24px 0 12px;
+    font-family: var(--font-hand);
+    font-size: clamp(26px, 7vw, 30px);
+    font-weight: 700;
+    color: var(--accent-deep);
+    text-align: center;
+  }
+  .sec-title svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-  /* Section pill */
-  .sec-pill { text-align: center; margin: 20px 0 2px; }
-  .sec-pill span.pill { display: inline-block; font-family: 'Dancing Script', cursive;
-    font-size: 27px; font-weight: 700; color: #d6336c; background: #fff;
-    border: 2px solid #ffc2d9; border-radius: 999px; padding: 5px 26px;
-    box-shadow: 0 4px 14px rgba(255,92,138,.18); }
-  .sec-pill .star { color: #e8b64c; font-size: 17px; vertical-align: middle; }
+  /* ============ Product grid & cards ============ */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; gap: 16px; } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  /* Fade-up on scroll is JS-gated (.js): without JS the static cards are
+     fully visible — the page must never depend on JS to be seen. */
+  .js .card { opacity: 0; transform: translateY(10px); }
+  .card[hidden] { display: none; }
+  .empty[hidden] { display: none; }
+  .card.in { opacity: 1; transform: none; transition: opacity .25s ease, transform .25s ease, border-color .2s ease, box-shadow .2s ease; }
+  @media (hover: hover) {
+    .card:hover { border-color: var(--pastel); box-shadow: var(--shadow-lift); }
+  }
+  .card:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217, 108, 152, .20); }
+  .thumb { position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: var(--soft); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--soft); }
+  .sticker {
+    position: absolute; top: 8px; left: 8px;
+    background: var(--soft);
+    color: var(--ink);
+    font-family: var(--font-round);
+    font-weight: 700; font-size: 12px; line-height: 1;
+    padding: 6px 10px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid #fff;
+    box-shadow: 0 2px 6px rgba(176, 74, 119, .18);
+  }
+  .sticker--lav { background: var(--lavender); }
+  .body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .name {
+    font-size: 14.5px; font-weight: 600; line-height: 1.35;
+    min-height: calc(1.35em * 2);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; overflow-wrap: break-word;
+  }
+  .price { font-size: 15px; font-weight: 700; color: var(--accent-deep); }
+  .price--soon { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .buy {
+    margin-top: auto;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 10px 8px;
+    border-radius: var(--r-btn);
+    background: var(--accent-deep);
+    color: #fff;
+    font-family: var(--font-round);
+    font-weight: 700; font-size: 13px;
+    white-space: nowrap;
+    text-decoration: none; text-align: center;
+    border: none; cursor: pointer;
+    transition: background-color .18s ease, transform .15s ease;
+  }
+  .buy:hover { background: var(--accent-hover); }
+  .buy:active { transform: scale(.98); }
+  .buy svg { width: 14px; height: 14px; flex-shrink: 0; }
+  /* At 320px the card is ~138px wide: label alone just fits, icon does not. */
+  @media (max-width: 359px) { .buy svg { display: none; } }
+  .buy--soon { background: var(--soft); color: var(--muted); }
+  .buy--soon:hover { background: #F9DCE7; }
 
-  /* Product grid */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    overflow: hidden; display: flex; flex-direction: column;
-    box-shadow: 0 6px 18px rgba(255,92,138,.12);
-    transition: box-shadow .2s, border-color .2s; cursor: pointer; }
-  .card.flash { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,92,138,.45); }
-  .thumb { position: relative; aspect-ratio: 9 / 10; overflow: hidden; background: var(--pink-pale); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .badge { position: absolute; top: 8px; left: 8px; background: var(--pink);
-    color: #fff; font-weight: 800; font-size: 12.5px; padding: 4px 10px; border-radius: 999px; }
-  .body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-  .name { font-size: 14px; font-weight: 700; line-height: 1.35;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .price { font-size: 16.5px; font-weight: 900; color: var(--pink-dark); }
-  .price small { font-size: 12px; color: var(--muted); font-weight: 500; }
-  .buy { margin-top: auto; width: 100%; border: none; background: var(--pink);
-    color: #fff; font-weight: 800; font-size: 15px; padding: 12px 0; border-radius: 12px;
-    cursor: pointer; }
-  .buy:active { background: var(--pink-dark); }
-  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted);
-    padding: 30px 10px; font-size: 14.5px; }
+  /* ============ Empty search state ============ */
+  .empty {
+    grid-column: 1 / -1;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 36px 16px 40px;
+    text-align: center;
+  }
+  .empty-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .empty-sub { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .empty-reset {
+    margin-top: 8px;
+    font-family: var(--font-round);
+    font-weight: 700; font-size: 13.5px;
+    color: var(--accent-deep);
+    background: #fff;
+    border: 1.5px solid var(--pastel);
+    border-radius: var(--r-pill);
+    padding: 10px 20px;
+    min-height: 44px;
+    cursor: pointer;
+    transition: background-color .18s ease;
+  }
+  .empty-reset:hover { background: var(--soft); }
 
-  /* Cute footer strip */
-  .cute-footer { background: url(/assets/img/footer-cute.webp) center/cover;
-    margin-top: 30px; }
-  .cute-footer .foot-inner { background: rgba(255,245,249,.84);
-    padding: 22px 16px 26px; text-align: center; color: var(--muted);
-    font-size: 12.5px; line-height: 1.7; }
-  .cute-footer b { color: var(--pink-dark); }
-  .cute-footer a { color: var(--pink-dark); font-weight: 700; }
+  /* ============ Footer ============ */
+  .cute-footer { background: url(/assets/img/footer-cute.webp) center/cover; margin-top: 32px; }
+  .cute-footer .foot-inner {
+    background: rgba(255, 248, 250, .82);
+    padding: 24px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px; line-height: 1.8;
+  }
+  .foot-love { font-family: var(--font-hand); font-size: 24px; font-weight: 700; color: var(--accent-deep); line-height: 1.3; }
+  .foot-link { color: var(--accent-deep); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--pastel); }
+  .foot-link:hover { border-color: var(--accent-deep); }
 
-  /* Toast */
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
-    background: #3d2b33; color: #fff; font-size: 14px; padding: 12px 18px; border-radius: 999px;
-    opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
-    max-width: 92vw; text-align: center; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  /* ============ Toast ============ */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: #fff;
+    font-family: var(--font-body); font-size: 14px; font-weight: 500;
+    padding: 12px 18px; border-radius: var(--r-pill);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    max-width: 92vw; text-align: center; z-index: 50;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ============ Reduced motion ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .js .card { opacity: 1; transform: none; }
+    .hero-deco { animation: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
+    <svg class="hero-deco hero-deco--a" viewBox="0 0 24 24" fill="#D9A441" aria-hidden="true"><path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4L12 20.5l-2.4-7.1-7.1-2.4 7.1-2.4z"/></svg>
+    <svg class="hero-deco hero-deco--b" viewBox="0 0 24 24" fill="#F4B8CF" aria-hidden="true"><path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4L12 20.5l-2.4-7.1-7.1-2.4 7.1-2.4z"/></svg>
     <h1>Annie's Picks ♡</h1>
-    <p>Gợi ý đồ cute mình đang dùng ♡</p>
-    <div class="divider">— ♡ —</div>
-    <div class="meta">103 món · Mua trực tiếp trên Shopee</div>
-    <div class="note">Bấm Mua ngay để sang Shopee — link đã rút gọn, mua như bình thường ♡</div>
+    <p class="hero-sub">Những món đồ xinh dành cho bạn.</p>
+    <p class="hero-caption">Chạm vào món đồ để xem nơi mua ♡</p>
   </header>
 
-  <section class="steps">
-    <div class="step"><b>1️⃣</b><span>Tìm món bạn thích</span></div>
-    <div class="step"><b>2️⃣</b><span>Bấm Mua ngay để tới Shopee</span></div>
-    <div class="step"><b>3️⃣</b><span>Chọn size/màu rồi đặt hàng</span></div>
-  </section>
-
   <div class="toolbar">
-    <input class="search" id="search" type="search" placeholder="Tìm món: gõ số (vd 7) hoặc tên món…" autocomplete="off">
-    <div class="count" id="count"></div>
+    <div class="search-wrap" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="search" id="search" type="search" placeholder="Tìm tên hoặc số món đồ…" autocomplete="off" enterkeyhint="search" aria-label="Tìm tên hoặc số món đồ">
+      <button class="search-clear" id="searchClear" type="button" aria-label="Xóa tìm kiếm" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="count" id="count" aria-live="polite">103 món đồ xinh</p>
   </div>
 
-  <div class="sec-pill"><span class="star">✦</span> <span class="pill">Sản phẩm gợi ý ♡</span> <span class="star">✦</span></div>
+  <h2 class="sec-title">
+    <svg viewBox="0 0 24 24" fill="#D9A441" aria-hidden="true"><path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4L12 20.5l-2.4-7.1-7.1-2.4 7.1-2.4z"/></svg>
+    Sản phẩm gợi ý ♡
+    <svg viewBox="0 0 24 24" fill="#D9A441" aria-hidden="true"><path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4L12 20.5l-2.4-7.1-7.1-2.4 7.1-2.4z"/></svg>
+  </h2>
 
-  <main id="list"></main>
+  <main id="list" aria-label="Danh sách món đồ">
+    <div class="grid" id="grid">
+      <article class="card" id="mon-1" data-n="1" data-name="ao trang tre vai chan vay denim"><div class="thumb"><img src="/assets/img/tryon-001.webp" alt="Áo trắng trễ vai chân váy denim" width="720" height="800" loading="eager" fetchpriority="high"><span class="sticker">Món 1</span></div><div class="body"><h3 class="name" title="Áo trắng trễ vai chân váy denim">Áo trắng trễ vai chân váy denim</h3><div class="price">265.000₫</div><a class="buy" href="https://thuydeal.site/sUa2" target="_blank" rel="noopener" aria-label="Xem Áo trắng trễ vai chân váy denim trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-2" data-n="2" data-name="ao cham bi trang chan vay cham bi"><div class="thumb"><img src="/assets/img/tryon-002.webp" alt="Áo chấm bi trắng chân váy chấm bi" width="720" height="800" loading="eager" fetchpriority="high"><span class="sticker sticker--lav">Món 2</span></div><div class="body"><h3 class="name" title="Áo chấm bi trắng chân váy chấm bi">Áo chấm bi trắng chân váy chấm bi</h3><div class="price">509.000₫</div><a class="buy" href="https://thuydeal.site/QQE" target="_blank" rel="noopener" aria-label="Xem Áo chấm bi trắng chân váy chấm bi trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-3" data-n="3" data-name="vay kem tre vai ren"><div class="thumb"><img src="/assets/img/tryon-003.webp" alt="Váy kem trễ vai ren" width="720" height="800" loading="eager" fetchpriority="high"><span class="sticker">Món 3</span></div><div class="body"><h3 class="name" title="Váy kem trễ vai ren">Váy kem trễ vai ren</h3><div class="price">520.000₫</div><a class="buy" href="https://thuydeal.site/t6e" target="_blank" rel="noopener" aria-label="Xem Váy kem trễ vai ren trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-4" data-n="4" data-name="ao meo hong chan vay hong xep ly"><div class="thumb"><img src="/assets/img/tryon-004.webp" alt="Áo mèo hồng chân váy hồng xếp ly" width="720" height="800" loading="eager" fetchpriority="high"><span class="sticker sticker--lav">Món 4</span></div><div class="body"><h3 class="name" title="Áo mèo hồng chân váy hồng xếp ly">Áo mèo hồng chân váy hồng xếp ly</h3><div class="price">189.999₫</div><a class="buy" href="https://thuydeal.site/Okt" target="_blank" rel="noopener" aria-label="Xem Áo mèo hồng chân váy hồng xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-5" data-n="5" data-name="ao corset den chan vay cham bi trang"><div class="thumb"><img src="/assets/img/tryon-005.webp" alt="Áo corset đen chân váy chấm bi trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 5</span></div><div class="body"><h3 class="name" title="Áo corset đen chân váy chấm bi trắng">Áo corset đen chân váy chấm bi trắng</h3><div class="price">199.571₫</div><a class="buy" href="https://thuydeal.site/rqX" target="_blank" rel="noopener" aria-label="Xem Áo corset đen chân váy chấm bi trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-6" data-n="6" data-name="ao ren trang co yem chan vay den xep ly"><div class="thumb"><img src="/assets/img/tryon-006.webp" alt="Áo ren trắng cổ yếm chân váy đen xếp ly" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 6</span></div><div class="body"><h3 class="name" title="Áo ren trắng cổ yếm chân váy đen xếp ly">Áo ren trắng cổ yếm chân váy đen xếp ly</h3><div class="price">139.000₫</div><a class="buy" href="https://thuydeal.site/qbZ" target="_blank" rel="noopener" aria-label="Xem Áo ren trắng cổ yếm chân váy đen xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-7" data-n="7" data-name="ao corset kem chan vay trang xep ly"><div class="thumb"><img src="/assets/img/tryon-007.webp" alt="Áo corset kem chân váy trắng xếp ly" width="720" height="800" loading="lazy"><span class="sticker">Món 7</span></div><div class="body"><h3 class="name" title="Áo corset kem chân váy trắng xếp ly">Áo corset kem chân váy trắng xếp ly</h3><div class="price">600.000₫</div><a class="buy" href="https://thuydeal.site/OLT" target="_blank" rel="noopener" aria-label="Xem Áo corset kem chân váy trắng xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-8" data-n="8" data-name="ao thuy thu trang hong chan vay hong beo"><div class="thumb"><img src="/assets/img/tryon-008.webp" alt="Áo thủy thủ trắng hồng chân váy hồng bèo" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 8</span></div><div class="body"><h3 class="name" title="Áo thủy thủ trắng hồng chân váy hồng bèo">Áo thủy thủ trắng hồng chân váy hồng bèo</h3><div class="price">445.000₫</div><a class="buy" href="https://thuydeal.site/66k" target="_blank" rel="noopener" aria-label="Xem Áo thủy thủ trắng hồng chân váy hồng bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-9" data-n="9" data-name="vay hong tweed no trang"><div class="thumb"><img src="/assets/img/tryon-009.webp" alt="Váy hồng tweed nơ trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 9</span></div><div class="body"><h3 class="name" title="Váy hồng tweed nơ trắng">Váy hồng tweed nơ trắng</h3><div class="price">355.000₫</div><a class="buy" href="https://thuydeal.site/xCM" target="_blank" rel="noopener" aria-label="Xem Váy hồng tweed nơ trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-10" data-n="10" data-name="vay do do no kem"><div class="thumb"><img src="/assets/img/tryon-010.webp" alt="Váy đỏ đô nơ kem" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 10</span></div><div class="body"><h3 class="name" title="Váy đỏ đô nơ kem">Váy đỏ đô nơ kem</h3><div class="price">230.000₫</div><a class="buy" href="https://thuydeal.site/kRx" target="_blank" rel="noopener" aria-label="Xem Váy đỏ đô nơ kem trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-11" data-n="11" data-name="ao vang nhat chan vay ren trang"><div class="thumb"><img src="/assets/img/tryon-011.webp" alt="Áo vang nhạt chân váy ren trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 11</span></div><div class="body"><h3 class="name" title="Áo vang nhạt chân váy ren trắng">Áo vang nhạt chân váy ren trắng</h3><div class="price">65.000₫</div><a class="buy" href="https://thuydeal.site/9na" target="_blank" rel="noopener" aria-label="Xem Áo vang nhạt chân váy ren trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-12" data-n="12" data-name="ao ren xanh la chan vay voan xanh"><div class="thumb"><img src="/assets/img/tryon-012.webp" alt="Áo ren xanh lá chân váy voan xanh" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 12</span></div><div class="body"><h3 class="name" title="Áo ren xanh lá chân váy voan xanh">Áo ren xanh lá chân váy voan xanh</h3><div class="price">590.000₫</div><a class="buy" href="https://thuydeal.site/lNe" target="_blank" rel="noopener" aria-label="Xem Áo ren xanh lá chân váy voan xanh trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-13" data-n="13" data-name="vay hong no nguc"><div class="thumb"><img src="/assets/img/tryon-013.webp" alt="Váy hồng nơ ngực" width="720" height="800" loading="lazy"><span class="sticker">Món 13</span></div><div class="body"><h3 class="name" title="Váy hồng nơ ngực">Váy hồng nơ ngực</h3><div class="price">400.000₫</div><a class="buy" href="https://thuydeal.site/8Cv" target="_blank" rel="noopener" aria-label="Xem Váy hồng nơ ngực trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-14" data-n="14" data-name="ao co yem xanh nhat chan vay xoe"><div class="thumb"><img src="/assets/img/tryon-014.webp" alt="Áo cổ yếm xanh nhạt chân váy xòe" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 14</span></div><div class="body"><h3 class="name" title="Áo cổ yếm xanh nhạt chân váy xòe">Áo cổ yếm xanh nhạt chân váy xòe</h3><div class="price">229.055₫</div><a class="buy" href="https://thuydeal.site/wJp" target="_blank" rel="noopener" aria-label="Xem Áo cổ yếm xanh nhạt chân váy xòe trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-15" data-n="15" data-name="vay hoa trang tay phong"><div class="thumb"><img src="/assets/img/tryon-015.webp" alt="Váy hoa trắng tay phồng" width="720" height="800" loading="lazy"><span class="sticker">Món 15</span></div><div class="body"><h3 class="name" title="Váy hoa trắng tay phồng">Váy hoa trắng tay phồng</h3><div class="price">540.000₫</div><a class="buy" href="https://thuydeal.site/GTV" target="_blank" rel="noopener" aria-label="Xem Váy hoa trắng tay phồng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-16" data-n="16" data-name="vay caro xanh xam no kem"><div class="thumb"><img src="/assets/img/tryon-016.webp" alt="Váy caro xanh xam nơ kem" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 16</span></div><div class="body"><h3 class="name" title="Váy caro xanh xam nơ kem">Váy caro xanh xam nơ kem</h3><div class="price">399.000₫</div><a class="buy" href="https://thuydeal.site/gQr" target="_blank" rel="noopener" aria-label="Xem Váy caro xanh xam nơ kem trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-17" data-n="17" data-name="vay xanh duong hoa noi"><div class="thumb"><img src="/assets/img/tryon-017.webp" alt="Váy xanh dương hoa nổi" width="720" height="800" loading="lazy"><span class="sticker">Món 17</span></div><div class="body"><h3 class="name" title="Váy xanh dương hoa nổi">Váy xanh dương hoa nổi</h3><div class="price">2.100.000₫</div><a class="buy" href="https://thuydeal.site/ENZ" target="_blank" rel="noopener" aria-label="Xem Váy xanh dương hoa nổi trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-18" data-n="18" data-name="vay soc hong trang"><div class="thumb"><img src="/assets/img/tryon-018.webp" alt="Váy sọc hồng trắng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 18</span></div><div class="body"><h3 class="name" title="Váy sọc hồng trắng">Váy sọc hồng trắng</h3><div class="price">170.000₫</div><a class="buy" href="https://thuydeal.site/pSk" target="_blank" rel="noopener" aria-label="Xem Váy sọc hồng trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-19" data-n="19" data-name="vay ren trang tay ngan"><div class="thumb"><img src="/assets/img/tryon-019.webp" alt="Váy ren trắng tay ngắn" width="720" height="800" loading="lazy"><span class="sticker">Món 19</span></div><div class="body"><h3 class="name" title="Váy ren trắng tay ngắn">Váy ren trắng tay ngắn</h3><div class="price">3.800.000₫</div><a class="buy" href="https://thuydeal.site/ejd" target="_blank" rel="noopener" aria-label="Xem Váy ren trắng tay ngắn trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-20" data-n="20" data-name="vay cham bi trang vien den"><div class="thumb"><img src="/assets/img/tryon-020.webp" alt="Váy chấm bi trắng viền đen" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 20</span></div><div class="body"><h3 class="name" title="Váy chấm bi trắng viền đen">Váy chấm bi trắng viền đen</h3><div class="price">414.000₫</div><a class="buy" href="https://thuydeal.site/uTX" target="_blank" rel="noopener" aria-label="Xem Váy chấm bi trắng viền đen trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-21" data-n="21" data-name="vay co yem xanh xam"><div class="thumb"><img src="/assets/img/tryon-021.webp" alt="Váy cổ yếm xanh xam" width="720" height="800" loading="lazy"><span class="sticker">Món 21</span></div><div class="body"><h3 class="name" title="Váy cổ yếm xanh xam">Váy cổ yếm xanh xam</h3><div class="price">385.000₫</div><a class="buy" href="https://thuydeal.site/SsD" target="_blank" rel="noopener" aria-label="Xem Váy cổ yếm xanh xam trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-22" data-n="22" data-name="vay caro xanh duong no trang"><div class="thumb"><img src="/assets/img/tryon-022.webp" alt="Váy caro xanh dương nơ trắng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 22</span></div><div class="body"><h3 class="name" title="Váy caro xanh dương nơ trắng">Váy caro xanh dương nơ trắng</h3><div class="price">145.327₫</div><a class="buy" href="https://thuydeal.site/OMx" target="_blank" rel="noopener" aria-label="Xem Váy caro xanh dương nơ trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-23" data-n="23" data-name="vay hong cham bi vien den"><div class="thumb"><img src="/assets/img/tryon-023.webp" alt="Váy hồng chấm bi viền đen" width="720" height="800" loading="lazy"><span class="sticker">Món 23</span></div><div class="body"><h3 class="name" title="Váy hồng chấm bi viền đen">Váy hồng chấm bi viền đen</h3><div class="price">520.000₫</div><a class="buy" href="https://thuydeal.site/JEM" target="_blank" rel="noopener" aria-label="Xem Váy hồng chấm bi viền đen trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-24" data-n="24" data-name="vay kem co yem beo tang"><div class="thumb"><img src="/assets/img/tryon-024.webp" alt="Váy kem cổ yếm bèo tầng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 24</span></div><div class="body"><h3 class="name" title="Váy kem cổ yếm bèo tầng">Váy kem cổ yếm bèo tầng</h3><div class="price">750.000₫</div><a class="buy" href="https://thuydeal.site/2GP" target="_blank" rel="noopener" aria-label="Xem Váy kem cổ yếm bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-25" data-n="25" data-name="vay cham bi kem hoa vai"><div class="thumb"><img src="/assets/img/tryon-025.webp" alt="Váy chấm bi kem hoa vai" width="720" height="800" loading="lazy"><span class="sticker">Món 25</span></div><div class="body"><h3 class="name" title="Váy chấm bi kem hoa vai">Váy chấm bi kem hoa vai</h3><div class="price">224.000₫</div><a class="buy" href="https://thuydeal.site/Ts4" target="_blank" rel="noopener" aria-label="Xem Váy chấm bi kem hoa vai trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-26" data-n="26" data-name="vay cham bi trang quay"><div class="thumb"><img src="/assets/img/tryon-026.webp" alt="Váy chấm bi trắng quây" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 26</span></div><div class="body"><h3 class="name" title="Váy chấm bi trắng quây">Váy chấm bi trắng quây</h3><div class="price">240.000₫</div><a class="buy" href="https://thuydeal.site/9R0" target="_blank" rel="noopener" aria-label="Xem Váy chấm bi trắng quây trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-27" data-n="27" data-name="vay caro do tay phong"><div class="thumb"><img src="/assets/img/tryon-027.webp" alt="Váy caro đỏ tay phồng" width="720" height="800" loading="lazy"><span class="sticker">Món 27</span></div><div class="body"><h3 class="name" title="Váy caro đỏ tay phồng">Váy caro đỏ tay phồng</h3><div class="price">230.000₫</div><a class="buy" href="https://thuydeal.site/EFe" target="_blank" rel="noopener" aria-label="Xem Váy caro đỏ tay phồng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-28" data-n="28" data-name="vay caro nau co be"><div class="thumb"><img src="/assets/img/tryon-028.webp" alt="Váy caro nâu cổ bé" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 28</span></div><div class="body"><h3 class="name" title="Váy caro nâu cổ bé">Váy caro nâu cổ bé</h3><div class="price">624.000₫</div><a class="buy" href="https://thuydeal.site/JRU" target="_blank" rel="noopener" aria-label="Xem Váy caro nâu cổ bé trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-29" data-n="29" data-name="vay kem theu lo co v"><div class="thumb"><img src="/assets/img/tryon-029.webp" alt="Váy kem thêu lỗ cổ v" width="720" height="800" loading="lazy"><span class="sticker">Món 29</span></div><div class="body"><h3 class="name" title="Váy kem thêu lỗ cổ v">Váy kem thêu lỗ cổ v</h3><div class="price">439.000₫</div><a class="buy" href="https://thuydeal.site/Pep" target="_blank" rel="noopener" aria-label="Xem Váy kem thêu lỗ cổ v trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-30" data-n="30" data-name="ao caro den trang chan vay beo"><div class="thumb"><img src="/assets/img/tryon-030.webp" alt="Áo caro đen trắng chân váy bèo" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 30</span></div><div class="body"><h3 class="name" title="Áo caro đen trắng chân váy bèo">Áo caro đen trắng chân váy bèo</h3><div class="price price--soon">Đang cập nhật</div><button class="buy buy--soon" type="button">Đang cập nhật ♡</button></div></article>
+      <article class="card" id="mon-31" data-n="31" data-name="ao caro xam tre vai chan vay nau xep ly"><div class="thumb"><img src="/assets/img/tryon-031.webp" alt="Áo caro xam trễ vai chân váy nâu xếp ly" width="720" height="800" loading="lazy"><span class="sticker">Món 31</span></div><div class="body"><h3 class="name" title="Áo caro xam trễ vai chân váy nâu xếp ly">Áo caro xam trễ vai chân váy nâu xếp ly</h3><div class="price">358.868₫</div><a class="buy" href="https://thuydeal.site/NSp" target="_blank" rel="noopener" aria-label="Xem Áo caro xam trễ vai chân váy nâu xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-32" data-n="32" data-name="ao den chan vay trang ren dai"><div class="thumb"><img src="/assets/img/tryon-032.webp" alt="Áo đen chân váy trắng ren dài" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 32</span></div><div class="body"><h3 class="name" title="Áo đen chân váy trắng ren dài">Áo đen chân váy trắng ren dài</h3><div class="price">164.000₫</div><a class="buy" href="https://thuydeal.site/OHi" target="_blank" rel="noopener" aria-label="Xem Áo đen chân váy trắng ren dài trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-33" data-n="33" data-name="ao len hong no chan vay trang"><div class="thumb"><img src="/assets/img/tryon-033.webp" alt="Áo len hồng nơ chân váy trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 33</span></div><div class="body"><h3 class="name" title="Áo len hồng nơ chân váy trắng">Áo len hồng nơ chân váy trắng</h3><div class="price">220.000₫</div><a class="buy" href="https://thuydeal.site/s7x" target="_blank" rel="noopener" aria-label="Xem Áo len hồng nơ chân váy trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-34" data-n="34" data-name="ao ren hoa chan vay jean"><div class="thumb"><img src="/assets/img/tryon-034.webp" alt="Áo ren hoa chân váy jean" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 34</span></div><div class="body"><h3 class="name" title="Áo ren hoa chân váy jean">Áo ren hoa chân váy jean</h3><div class="price">420.000₫</div><a class="buy" href="https://thuydeal.site/cSH" target="_blank" rel="noopener" aria-label="Xem Áo ren hoa chân váy jean trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-35" data-n="35" data-name="ao trang beo corset hong beo"><div class="thumb"><img src="/assets/img/tryon-035.webp" alt="Áo trắng bèo corset hồng bèo" width="720" height="800" loading="lazy"><span class="sticker">Món 35</span></div><div class="body"><h3 class="name" title="Áo trắng bèo corset hồng bèo">Áo trắng bèo corset hồng bèo</h3><div class="price">65.000₫</div><a class="buy" href="https://thuydeal.site/S1z" target="_blank" rel="noopener" aria-label="Xem Áo trắng bèo corset hồng bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-36" data-n="36" data-name="ao vang nhat chan vay jean xep ly"><div class="thumb"><img src="/assets/img/tryon-036.webp" alt="Áo vang nhạt chân váy jean xếp ly" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 36</span></div><div class="body"><h3 class="name" title="Áo vang nhạt chân váy jean xếp ly">Áo vang nhạt chân váy jean xếp ly</h3><div class="price">149.000₫</div><a class="buy" href="https://thuydeal.site/PSx" target="_blank" rel="noopener" aria-label="Xem Áo vang nhạt chân váy jean xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-37" data-n="37" data-name="chan vay corset kem xep ly ren"><div class="thumb"><img src="/assets/img/tryon-037.webp" alt="Chân váy corset kem xếp ly ren" width="720" height="800" loading="lazy"><span class="sticker">Món 37</span></div><div class="body"><h3 class="name" title="Chân váy corset kem xếp ly ren">Chân váy corset kem xếp ly ren</h3><div class="price">149.000₫</div><a class="buy" href="https://thuydeal.site/dNr" target="_blank" rel="noopener" aria-label="Xem Chân váy corset kem xếp ly ren trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-38" data-n="38" data-name="set ao bandeau ren vang short trang"><div class="thumb"><img src="/assets/img/tryon-038.webp" alt="Set áo bandeau ren vang short trắng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 38</span></div><div class="body"><h3 class="name" title="Set áo bandeau ren vang short trắng">Set áo bandeau ren vang short trắng</h3><div class="price">679.000₫</div><a class="buy" href="https://thuydeal.site/wRu" target="_blank" rel="noopener" aria-label="Xem Set áo bandeau ren vang short trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-39" data-n="39" data-name="set ao caro quan short jean"><div class="thumb"><img src="/assets/img/tryon-039.webp" alt="Set áo caro quần short jean" width="720" height="800" loading="lazy"><span class="sticker">Món 39</span></div><div class="body"><h3 class="name" title="Set áo caro quần short jean">Set áo caro quần short jean</h3><div class="price">144.000₫</div><a class="buy" href="https://thuydeal.site/mLp" target="_blank" rel="noopener" aria-label="Xem Set áo caro quần short jean trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-40" data-n="40" data-name="set ao khoac be vay be"><div class="thumb"><img src="/assets/img/tryon-040.webp" alt="Set áo khoác bé váy bé" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 40</span></div><div class="body"><h3 class="name" title="Set áo khoác bé váy bé">Set áo khoác bé váy bé</h3><div class="price">640.000₫</div><a class="buy" href="https://thuydeal.site/feO" target="_blank" rel="noopener" aria-label="Xem Set áo khoác bé váy bé trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-41" data-n="41" data-name="set ao quan short ren trang"><div class="thumb"><img src="/assets/img/tryon-041.webp" alt="Set áo quần short ren trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 41</span></div><div class="body"><h3 class="name" title="Set áo quần short ren trắng">Set áo quần short ren trắng</h3><div class="price">315.000₫</div><a class="buy" href="https://thuydeal.site/QE2" target="_blank" rel="noopener" aria-label="Xem Set áo quần short ren trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-42" data-n="42" data-name="set ao ren trang short tweed den"><div class="thumb"><img src="/assets/img/tryon-042.webp" alt="Set áo ren trắng short tweed đen" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 42</span></div><div class="body"><h3 class="name" title="Set áo ren trắng short tweed đen">Set áo ren trắng short tweed đen</h3><div class="price">750.000₫</div><a class="buy" href="https://thuydeal.site/4W2" target="_blank" rel="noopener" aria-label="Xem Set áo ren trắng short tweed đen trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-43" data-n="43" data-name="set ao trang chan vay cham bi"><div class="thumb"><img src="/assets/img/tryon-043.webp" alt="Set áo trắng chân váy chấm bi" width="720" height="800" loading="lazy"><span class="sticker">Món 43</span></div><div class="body"><h3 class="name" title="Set áo trắng chân váy chấm bi">Set áo trắng chân váy chấm bi</h3><div class="price">411.568₫</div><a class="buy" href="https://thuydeal.site/3Oo" target="_blank" rel="noopener" aria-label="Xem Set áo trắng chân váy chấm bi trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-44" data-n="44" data-name="set corset chan vay hoa kem"><div class="thumb"><img src="/assets/img/tryon-044.webp" alt="Set corset chân váy hoa kem" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 44</span></div><div class="body"><h3 class="name" title="Set corset chân váy hoa kem">Set corset chân váy hoa kem</h3><div class="price">395.000₫</div><a class="buy" href="https://thuydeal.site/1UA" target="_blank" rel="noopener" aria-label="Xem Set corset chân váy hoa kem trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-45" data-n="45" data-name="set corset den no trang chan vay xep ly"><div class="thumb"><img src="/assets/img/tryon-045.webp" alt="Set corset đen nơ trắng chân váy xếp ly" width="720" height="800" loading="lazy"><span class="sticker">Món 45</span></div><div class="body"><h3 class="name" title="Set corset đen nơ trắng chân váy xếp ly">Set corset đen nơ trắng chân váy xếp ly</h3><div class="price">199.571₫</div><a class="buy" href="https://thuydeal.site/V8E" target="_blank" rel="noopener" aria-label="Xem Set corset đen nơ trắng chân váy xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-46" data-n="46" data-name="set corset trang ren chan vay voan beo trang"><div class="thumb"><img src="/assets/img/tryon-046.webp" alt="Set corset trắng ren chân váy voan bèo trắng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 46</span></div><div class="body"><h3 class="name" title="Set corset trắng ren chân váy voan bèo trắng">Set corset trắng ren chân váy voan bèo trắng</h3><div class="price">798.000₫</div><a class="buy" href="https://thuydeal.site/q7V" target="_blank" rel="noopener" aria-label="Xem Set corset trắng ren chân váy voan bèo trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-47" data-n="47" data-name="set hong corset chan vay ao khoac"><div class="thumb"><img src="/assets/img/tryon-047.webp" alt="Set hồng corset chân váy áo khoác" width="720" height="800" loading="lazy"><span class="sticker">Món 47</span></div><div class="body"><h3 class="name" title="Set hồng corset chân váy áo khoác">Set hồng corset chân váy áo khoác</h3><div class="price">482.000₫</div><a class="buy" href="https://thuydeal.site/Spn" target="_blank" rel="noopener" aria-label="Xem Set hồng corset chân váy áo khoác trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-48" data-n="48" data-name="set trang tre vai hoa chan vay ngan"><div class="thumb"><img src="/assets/img/tryon-048.webp" alt="Set trắng trễ vai hoa chân váy ngắn" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 48</span></div><div class="body"><h3 class="name" title="Set trắng trễ vai hoa chân váy ngắn">Set trắng trễ vai hoa chân váy ngắn</h3><div class="price">235.000₫</div><a class="buy" href="https://thuydeal.site/JHn" target="_blank" rel="noopener" aria-label="Xem Set trắng trễ vai hoa chân váy ngắn trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-49" data-n="49" data-name="vay corset hong voan phong"><div class="thumb"><img src="/assets/img/tryon-049.webp" alt="Váy corset hồng voan phồng" width="720" height="800" loading="lazy"><span class="sticker">Món 49</span></div><div class="body"><h3 class="name" title="Váy corset hồng voan phồng">Váy corset hồng voan phồng</h3><div class="price">366.000₫</div><a class="buy" href="https://thuydeal.site/a8R" target="_blank" rel="noopener" aria-label="Xem Váy corset hồng voan phồng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-50" data-n="50" data-name="vay da hoi hong satin dai"><div class="thumb"><img src="/assets/img/tryon-050.webp" alt="Váy da hơi hồng satin dài" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 50</span></div><div class="body"><h3 class="name" title="Váy da hơi hồng satin dài">Váy da hơi hồng satin dài</h3><div class="price">898.560₫</div><a class="buy" href="https://thuydeal.site/V9H" target="_blank" rel="noopener" aria-label="Xem Váy da hơi hồng satin dài trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-51" data-n="51" data-name="vay denim corset"><div class="thumb"><img src="/assets/img/tryon-051.webp" alt="Váy denim corset" width="720" height="800" loading="lazy"><span class="sticker">Món 51</span></div><div class="body"><h3 class="name" title="Váy denim corset">Váy denim corset</h3><div class="price">169.000₫</div><a class="buy" href="https://thuydeal.site/5FR" target="_blank" rel="noopener" aria-label="Xem Váy denim corset trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-52" data-n="52" data-name="vay hong corset voan"><div class="thumb"><img src="/assets/img/tryon-052.webp" alt="Váy hồng corset voan" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 52</span></div><div class="body"><h3 class="name" title="Váy hồng corset voan">Váy hồng corset voan</h3><div class="price">782.140₫</div><a class="buy" href="https://thuydeal.site/ubp" target="_blank" rel="noopener" aria-label="Xem Váy hồng corset voan trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-53" data-n="53" data-name="vay hong nhung no to"><div class="thumb"><img src="/assets/img/tryon-053.webp" alt="Váy hồng nhung nơ to" width="720" height="800" loading="lazy"><span class="sticker">Món 53</span></div><div class="body"><h3 class="name" title="Váy hồng nhung nơ to">Váy hồng nhung nơ to</h3><div class="price">255.000₫</div><a class="buy" href="https://thuydeal.site/NWy" target="_blank" rel="noopener" aria-label="Xem Váy hồng nhung nơ to trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-54" data-n="54" data-name="vay hong no satin"><div class="thumb"><img src="/assets/img/tryon-054.webp" alt="Váy hồng nơ satin" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 54</span></div><div class="body"><h3 class="name" title="Váy hồng nơ satin">Váy hồng nơ satin</h3><div class="price">769.000₫</div><a class="buy" href="https://thuydeal.site/N67" target="_blank" rel="noopener" aria-label="Xem Váy hồng nơ satin trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-55" data-n="55" data-name="vay hong voan xep ly"><div class="thumb"><img src="/assets/img/tryon-055.webp" alt="Váy hồng voan xếp ly" width="720" height="800" loading="lazy"><span class="sticker">Món 55</span></div><div class="body"><h3 class="name" title="Váy hồng voan xếp ly">Váy hồng voan xếp ly</h3><div class="price">420.000₫</div><a class="buy" href="https://thuydeal.site/6ei" target="_blank" rel="noopener" aria-label="Xem Váy hồng voan xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-56" data-n="56" data-name="vay ren trang no satin to"><div class="thumb"><img src="/assets/img/tryon-056.webp" alt="Váy ren trắng nơ satin to" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 56</span></div><div class="body"><h3 class="name" title="Váy ren trắng nơ satin to">Váy ren trắng nơ satin to</h3><div class="price">870.000₫</div><a class="buy" href="https://thuydeal.site/fzC" target="_blank" rel="noopener" aria-label="Xem Váy ren trắng nơ satin to trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-57" data-n="57" data-name="vay ren trang treo moc"><div class="thumb"><img src="/assets/img/tryon-057.webp" alt="Váy ren trắng treo moc" width="720" height="800" loading="lazy"><span class="sticker">Món 57</span></div><div class="body"><h3 class="name" title="Váy ren trắng treo moc">Váy ren trắng treo moc</h3><div class="price">325.000₫</div><a class="buy" href="https://thuydeal.site/q89" target="_blank" rel="noopener" aria-label="Xem Váy ren trắng treo moc trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-58" data-n="58" data-name="vay satin kem hai tang cong chua"><div class="thumb"><img src="/assets/img/tryon-058.webp" alt="Váy satin kem hai tầng công chúa" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 58</span></div><div class="body"><h3 class="name" title="Váy satin kem hai tầng công chúa">Váy satin kem hai tầng công chúa</h3><div class="price">1.350.000₫</div><a class="buy" href="https://thuydeal.site/d8o" target="_blank" rel="noopener" aria-label="Xem Váy satin kem hai tầng công chúa trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-59" data-n="59" data-name="vay satin xanh lo"><div class="thumb"><img src="/assets/img/tryon-059.webp" alt="Váy satin xanh lỗ" width="720" height="800" loading="lazy"><span class="sticker">Món 59</span></div><div class="body"><h3 class="name" title="Váy satin xanh lỗ">Váy satin xanh lỗ</h3><div class="price">350.000₫</div><a class="buy" href="https://thuydeal.site/Koo" target="_blank" rel="noopener" aria-label="Xem Váy satin xanh lỗ trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-60" data-n="60" data-name="vay tim nhat beo"><div class="thumb"><img src="/assets/img/tryon-060.webp" alt="Váy tím nhạt bèo" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 60</span></div><div class="body"><h3 class="name" title="Váy tím nhạt bèo">Váy tím nhạt bèo</h3><div class="price">1.304.000₫</div><a class="buy" href="https://thuydeal.site/fho" target="_blank" rel="noopener" aria-label="Xem Váy tím nhạt bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-61" data-n="61" data-name="vay trang no hong"><div class="thumb"><img src="/assets/img/tryon-061.webp" alt="Váy trắng nơ hồng" width="720" height="800" loading="lazy"><span class="sticker">Món 61</span></div><div class="body"><h3 class="name" title="Váy trắng nơ hồng">Váy trắng nơ hồng</h3><div class="price">260.000₫</div><a class="buy" href="https://thuydeal.site/D6d" target="_blank" rel="noopener" aria-label="Xem Váy trắng nơ hồng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-62" data-n="62" data-name="vay trang xep ly no den"><div class="thumb"><img src="/assets/img/tryon-062.webp" alt="Váy trắng xếp ly nơ đen" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 62</span></div><div class="body"><h3 class="name" title="Váy trắng xếp ly nơ đen">Váy trắng xếp ly nơ đen</h3><div class="price">790.000₫</div><a class="buy" href="https://thuydeal.site/Sfe" target="_blank" rel="noopener" aria-label="Xem Váy trắng xếp ly nơ đen trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-63" data-n="63" data-name="vay xam corset cuc chan vay beo"><div class="thumb"><img src="/assets/img/tryon-063.webp" alt="Váy xam corset cuc chân váy bèo" width="720" height="800" loading="lazy"><span class="sticker">Món 63</span></div><div class="body"><h3 class="name" title="Váy xam corset cuc chân váy bèo">Váy xam corset cuc chân váy bèo</h3><div class="price">515.000₫</div><a class="buy" href="https://thuydeal.site/LSe" target="_blank" rel="noopener" aria-label="Xem Váy xam corset cuc chân váy bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-64" data-n="64" data-name="set ao hai day caro den trang chan vay jean ngan"><div class="thumb"><img src="/assets/img/tryon-064.webp" alt="Set áo hai dây caro đen trắng chân váy jean ngắn" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 64</span></div><div class="body"><h3 class="name" title="Set áo hai dây caro đen trắng chân váy jean ngắn">Set áo hai dây caro đen trắng chân váy jean ngắn</h3><div class="price">320.000₫</div><a class="buy" href="https://thuydeal.site/VO8" target="_blank" rel="noopener" aria-label="Xem Set áo hai dây caro đen trắng chân váy jean ngắn trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-65" data-n="65" data-name="set ao caro do beo vai quan short jean"><div class="thumb"><img src="/assets/img/tryon-065.webp" alt="Set áo caro đỏ bèo vai quần short jean" width="720" height="800" loading="lazy"><span class="sticker">Món 65</span></div><div class="body"><h3 class="name" title="Set áo caro đỏ bèo vai quần short jean">Set áo caro đỏ bèo vai quần short jean</h3><div class="price">255.000₫</div><a class="buy" href="https://thuydeal.site/pGC" target="_blank" rel="noopener" aria-label="Xem Set áo caro đỏ bèo vai quần short jean trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-66" data-n="66" data-name="set ao hong co v no to quan short jean"><div class="thumb"><img src="/assets/img/tryon-066.webp" alt="Set áo hồng cổ V nơ to quần short jean" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 66</span></div><div class="body"><h3 class="name" title="Set áo hồng cổ V nơ to quần short jean">Set áo hồng cổ V nơ to quần short jean</h3><div class="price">199.000₫</div><a class="buy" href="https://thuydeal.site/8lq" target="_blank" rel="noopener" aria-label="Xem Set áo hồng cổ V nơ to quần short jean trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-67" data-n="67" data-name="set ao hong tay phong chan vay jean xep ly"><div class="thumb"><img src="/assets/img/tryon-067.webp" alt="Set áo hồng tay phồng chân váy jean xếp ly" width="720" height="800" loading="lazy"><span class="sticker">Món 67</span></div><div class="body"><h3 class="name" title="Set áo hồng tay phồng chân váy jean xếp ly">Set áo hồng tay phồng chân váy jean xếp ly</h3><div class="price">280.000₫</div><a class="buy" href="https://thuydeal.site/W5Z" target="_blank" rel="noopener" aria-label="Xem Set áo hồng tay phồng chân váy jean xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-68" data-n="68" data-name="set ao xanh nhat tay phong vien ren quan short kem"><div class="thumb"><img src="/assets/img/tryon-068.webp" alt="Set áo xanh nhạt tay phồng viền ren quần short kem" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 68</span></div><div class="body"><h3 class="name" title="Set áo xanh nhạt tay phồng viền ren quần short kem">Set áo xanh nhạt tay phồng viền ren quần short kem</h3><div class="price">550.000₫</div><a class="buy" href="https://thuydeal.site/oMK" target="_blank" rel="noopener" aria-label="Xem Set áo xanh nhạt tay phồng viền ren quần short kem trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-69" data-n="69" data-name="vay trang cham bi den hai day no nguc beo tang"><div class="thumb"><img src="/assets/img/tryon-069.webp" alt="Váy trắng chấm bi đen hai dây nơ ngực bèo tầng" width="720" height="800" loading="lazy"><span class="sticker">Món 69</span></div><div class="body"><h3 class="name" title="Váy trắng chấm bi đen hai dây nơ ngực bèo tầng">Váy trắng chấm bi đen hai dây nơ ngực bèo tầng</h3><div class="price">475.000₫</div><a class="buy" href="https://thuydeal.site/DC5" target="_blank" rel="noopener" aria-label="Xem Váy trắng chấm bi đen hai dây nơ ngực bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-70" data-n="70" data-name="vay xanh la cham bi trang hai day beo"><div class="thumb"><img src="/assets/img/tryon-070.webp" alt="Váy xanh lá chấm bi trắng hai dây bèo" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 70</span></div><div class="body"><h3 class="name" title="Váy xanh lá chấm bi trắng hai dây bèo">Váy xanh lá chấm bi trắng hai dây bèo</h3><div class="price">600.000₫</div><a class="buy" href="https://thuydeal.site/jsQ" target="_blank" rel="noopener" aria-label="Xem Váy xanh lá chấm bi trắng hai dây bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-71" data-n="71" data-name="vay trang cham bi den hai day beo tang xoe"><div class="thumb"><img src="/assets/img/tryon-071.webp" alt="Váy trắng chấm bi đen hai dây bèo tầng xòe" width="720" height="800" loading="lazy"><span class="sticker">Món 71</span></div><div class="body"><h3 class="name" title="Váy trắng chấm bi đen hai dây bèo tầng xòe">Váy trắng chấm bi đen hai dây bèo tầng xòe</h3><div class="price">375.000₫</div><a class="buy" href="https://thuydeal.site/4VP" target="_blank" rel="noopener" aria-label="Xem Váy trắng chấm bi đen hai dây bèo tầng xòe trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-72" data-n="72" data-name="vay xanh nhat hai day vien ren beo"><div class="thumb"><img src="/assets/img/tryon-072.webp" alt="Váy xanh nhạt hai dây viền ren bèo" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 72</span></div><div class="body"><h3 class="name" title="Váy xanh nhạt hai dây viền ren bèo">Váy xanh nhạt hai dây viền ren bèo</h3><div class="price">189.000₫</div><a class="buy" href="https://thuydeal.site/uNq" target="_blank" rel="noopener" aria-label="Xem Váy xanh nhạt hai dây viền ren bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-73" data-n="73" data-name="vay xanh nhat ren tay phong co vuong"><div class="thumb"><img src="/assets/img/tryon-073.webp" alt="Váy xanh nhạt ren tay phồng cổ vuông" width="720" height="800" loading="lazy"><span class="sticker">Món 73</span></div><div class="body"><h3 class="name" title="Váy xanh nhạt ren tay phồng cổ vuông">Váy xanh nhạt ren tay phồng cổ vuông</h3><div class="price">476.280₫</div><a class="buy" href="https://thuydeal.site/6Qk" target="_blank" rel="noopener" aria-label="Xem Váy xanh nhạt ren tay phồng cổ vuông trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-74" data-n="74" data-name="vay hong nhat cham bi tay bong co vuong"><div class="thumb"><img src="/assets/img/tryon-074.webp" alt="Váy hồng nhạt chấm bi tay bồng cổ vuông" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 74</span></div><div class="body"><h3 class="name" title="Váy hồng nhạt chấm bi tay bồng cổ vuông">Váy hồng nhạt chấm bi tay bồng cổ vuông</h3><div class="price">547.068₫</div><a class="buy" href="https://thuydeal.site/uh5" target="_blank" rel="noopener" aria-label="Xem Váy hồng nhạt chấm bi tay bồng cổ vuông trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-75" data-n="75" data-name="vay trang cham bi den hai day no beo xoe"><div class="thumb"><img src="/assets/img/tryon-075.webp" alt="Váy trắng chấm bi đen hai dây nơ bèo xòe" width="720" height="800" loading="lazy"><span class="sticker">Món 75</span></div><div class="body"><h3 class="name" title="Váy trắng chấm bi đen hai dây nơ bèo xòe">Váy trắng chấm bi đen hai dây nơ bèo xòe</h3><div class="price">375.000₫</div><a class="buy" href="https://thuydeal.site/4VP" target="_blank" rel="noopener" aria-label="Xem Váy trắng chấm bi đen hai dây nơ bèo xòe trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-76" data-n="76" data-name="vay trang cham bi den sat nach beo tang"><div class="thumb"><img src="/assets/img/tryon-076.webp" alt="Váy trắng chấm bi đen sát nách bèo tầng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 76</span></div><div class="body"><h3 class="name" title="Váy trắng chấm bi đen sát nách bèo tầng">Váy trắng chấm bi đen sát nách bèo tầng</h3><div class="price">518.000₫</div><a class="buy" href="https://thuydeal.site/QIN" target="_blank" rel="noopener" aria-label="Xem Váy trắng chấm bi đen sát nách bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-77" data-n="77" data-name="vay do ruou caro sat nach beo tang"><div class="thumb"><img src="/assets/img/tryon-077.webp" alt="Váy đỏ rượu caro sát nách bèo tầng" width="720" height="800" loading="lazy"><span class="sticker">Món 77</span></div><div class="body"><h3 class="name" title="Váy đỏ rượu caro sát nách bèo tầng">Váy đỏ rượu caro sát nách bèo tầng</h3><div class="price">195.000₫</div><a class="buy" href="https://thuydeal.site/5az" target="_blank" rel="noopener" aria-label="Xem Váy đỏ rượu caro sát nách bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-78" data-n="78" data-name="vay vang caro that dai eo beo tang"><div class="thumb"><img src="/assets/img/tryon-078.webp" alt="Váy vàng caro thắt đai eo bèo tầng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 78</span></div><div class="body"><h3 class="name" title="Váy vàng caro thắt đai eo bèo tầng">Váy vàng caro thắt đai eo bèo tầng</h3><div class="price">440.000₫</div><a class="buy" href="https://thuydeal.site/90o" target="_blank" rel="noopener" aria-label="Xem Váy vàng caro thắt đai eo bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-79" data-n="79" data-name="set ao vang caro hai day chan vay beo tang"><div class="thumb"><img src="/assets/img/tryon-079.webp" alt="Set áo vàng caro hai dây chân váy bèo tầng" width="720" height="800" loading="lazy"><span class="sticker">Món 79</span></div><div class="body"><h3 class="name" title="Set áo vàng caro hai dây chân váy bèo tầng">Set áo vàng caro hai dây chân váy bèo tầng</h3><div class="price">299.000₫</div><a class="buy" href="https://thuydeal.site/7NA" target="_blank" rel="noopener" aria-label="Xem Set áo vàng caro hai dây chân váy bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-80" data-n="80" data-name="vay vang caro lech vai beo tang"><div class="thumb"><img src="/assets/img/tryon-080.webp" alt="Váy vàng caro lệch vai bèo tầng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 80</span></div><div class="body"><h3 class="name" title="Váy vàng caro lệch vai bèo tầng">Váy vàng caro lệch vai bèo tầng</h3><div class="price">300.000₫</div><a class="buy" href="https://thuydeal.site/ahI" target="_blank" rel="noopener" aria-label="Xem Váy vàng caro lệch vai bèo tầng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-81" data-n="81" data-name="set ao vang ren no vai quan short kem"><div class="thumb"><img src="/assets/img/tryon-081.webp" alt="Set áo vàng ren nơ vai quần short kem" width="720" height="800" loading="lazy"><span class="sticker">Món 81</span></div><div class="body"><h3 class="name" title="Set áo vàng ren nơ vai quần short kem">Set áo vàng ren nơ vai quần short kem</h3><div class="price">200.000₫</div><a class="buy" href="https://thuydeal.site/SJF" target="_blank" rel="noopener" aria-label="Xem Set áo vàng ren nơ vai quần short kem trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-82" data-n="82" data-name="set ao xanh caro beo vai quan short trang"><div class="thumb"><img src="/assets/img/tryon-082.webp" alt="Set áo xanh caro bèo vai quần short trắng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 82</span></div><div class="body"><h3 class="name" title="Set áo xanh caro bèo vai quần short trắng">Set áo xanh caro bèo vai quần short trắng</h3><div class="price">145.000₫</div><a class="buy" href="https://thuydeal.site/AEB" target="_blank" rel="noopener" aria-label="Xem Set áo xanh caro bèo vai quần short trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-83" data-n="83" data-name="set ao hong caro tay bong quan short jean rach"><div class="thumb"><img src="/assets/img/tryon-083.webp" alt="Set áo hồng caro tay bồng quần short jean rách" width="720" height="800" loading="lazy"><span class="sticker">Món 83</span></div><div class="body"><h3 class="name" title="Set áo hồng caro tay bồng quần short jean rách">Set áo hồng caro tay bồng quần short jean rách</h3><div class="price">346.250₫</div><a class="buy" href="https://thuydeal.site/pX5" target="_blank" rel="noopener" aria-label="Xem Set áo hồng caro tay bồng quần short jean rách trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-84" data-n="84" data-name="set ao hong caro quay chan vay jean theu"><div class="thumb"><img src="/assets/img/tryon-084.webp" alt="Set áo hồng caro quây chân váy jean thêu" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 84</span></div><div class="body"><h3 class="name" title="Set áo hồng caro quây chân váy jean thêu">Set áo hồng caro quây chân váy jean thêu</h3><div class="price">700.000₫</div><a class="buy" href="https://thuydeal.site/b0Q" target="_blank" rel="noopener" aria-label="Xem Set áo hồng caro quây chân váy jean thêu trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-85" data-n="85" data-name="set ao hoa ren corset chan vay jean xep ly"><div class="thumb"><img src="/assets/img/tryon-085.webp" alt="Set áo hoa ren corset chân váy jean xếp ly" width="720" height="800" loading="lazy"><span class="sticker">Món 85</span></div><div class="body"><h3 class="name" title="Set áo hoa ren corset chân váy jean xếp ly">Set áo hoa ren corset chân váy jean xếp ly</h3><div class="price">939.000₫</div><a class="buy" href="https://thuydeal.site/3l2" target="_blank" rel="noopener" aria-label="Xem Set áo hoa ren corset chân váy jean xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-86" data-n="86" data-name="set ao yem jean chan vay jean xep ly"><div class="thumb"><img src="/assets/img/tryon-086.webp" alt="Set áo yếm jean chân váy jean xếp ly" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 86</span></div><div class="body"><h3 class="name" title="Set áo yếm jean chân váy jean xếp ly">Set áo yếm jean chân váy jean xếp ly</h3><div class="price">477.000₫</div><a class="buy" href="https://thuydeal.site/aXv" target="_blank" rel="noopener" aria-label="Xem Set áo yếm jean chân váy jean xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-87" data-n="87" data-name="vay hoa hai day no xanh la beo"><div class="thumb"><img src="/assets/img/tryon-087.webp" alt="Váy hoa hai dây nơ xanh lá bèo" width="720" height="800" loading="lazy"><span class="sticker">Món 87</span></div><div class="body"><h3 class="name" title="Váy hoa hai dây nơ xanh lá bèo">Váy hoa hai dây nơ xanh lá bèo</h3><div class="price">120.000₫</div><a class="buy" href="https://thuydeal.site/eoa" target="_blank" rel="noopener" aria-label="Xem Váy hoa hai dây nơ xanh lá bèo trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-88" data-n="88" data-name="vay xanh dam hoa trang hai day co do"><div class="thumb"><img src="/assets/img/tryon-088.webp" alt="Váy xanh đậm hoa trắng hai dây cổ đổ" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 88</span></div><div class="body"><h3 class="name" title="Váy xanh đậm hoa trắng hai dây cổ đổ">Váy xanh đậm hoa trắng hai dây cổ đổ</h3><div class="price">120.000₫</div><a class="buy" href="https://thuydeal.site/fUx" target="_blank" rel="noopener" aria-label="Xem Váy xanh đậm hoa trắng hai dây cổ đổ trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-89" data-n="89" data-name="vay xanh la hoa den co v hai day"><div class="thumb"><img src="/assets/img/tryon-089.webp" alt="Váy xanh lá hoa đen cổ V hai dây" width="720" height="800" loading="lazy"><span class="sticker">Món 89</span></div><div class="body"><h3 class="name" title="Váy xanh lá hoa đen cổ V hai dây">Váy xanh lá hoa đen cổ V hai dây</h3><div class="price">1.050.000₫</div><a class="buy" href="https://thuydeal.site/wQe" target="_blank" rel="noopener" aria-label="Xem Váy xanh lá hoa đen cổ V hai dây trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-90" data-n="90" data-name="vay xanh dam co v vien da"><div class="thumb"><img src="/assets/img/tryon-090.webp" alt="Váy xanh đậm cổ V viền đá" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 90</span></div><div class="body"><h3 class="name" title="Váy xanh đậm cổ V viền đá">Váy xanh đậm cổ V viền đá</h3><div class="price">190.000₫</div><a class="buy" href="https://thuydeal.site/OWj" target="_blank" rel="noopener" aria-label="Xem Váy xanh đậm cổ V viền đá trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-91" data-n="91" data-name="vay xanh caro beo vai co vuong"><div class="thumb"><img src="/assets/img/tryon-091.webp" alt="Váy xanh caro bèo vai cổ vuông" width="720" height="800" loading="lazy"><span class="sticker">Món 91</span></div><div class="body"><h3 class="name" title="Váy xanh caro bèo vai cổ vuông">Váy xanh caro bèo vai cổ vuông</h3><div class="price">405.840₫</div><a class="buy" href="https://thuydeal.site/tYt" target="_blank" rel="noopener" aria-label="Xem Váy xanh caro bèo vai cổ vuông trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-92" data-n="92" data-name="vay do caro hai day day rut nguc"><div class="thumb"><img src="/assets/img/tryon-092.webp" alt="Váy đỏ caro hai dây dây rút ngực" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 92</span></div><div class="body"><h3 class="name" title="Váy đỏ caro hai dây dây rút ngực">Váy đỏ caro hai dây dây rút ngực</h3><div class="price">250.000₫</div><a class="buy" href="https://thuydeal.site/Vq9" target="_blank" rel="noopener" aria-label="Xem Váy đỏ caro hai dây dây rút ngực trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-93" data-n="93" data-name="set ao len moc hoa quan short len do"><div class="thumb"><img src="/assets/img/tryon-093.webp" alt="Set áo len móc hoa quần short len đỏ" width="720" height="800" loading="lazy"><span class="sticker">Món 93</span></div><div class="body"><h3 class="name" title="Set áo len móc hoa quần short len đỏ">Set áo len móc hoa quần short len đỏ</h3><div class="price">399.000₫</div><a class="buy" href="https://thuydeal.site/hkh" target="_blank" rel="noopener" aria-label="Xem Set áo len móc hoa quần short len đỏ trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-94" data-n="94" data-name="set ao yem kem soc no den chan vay den"><div class="thumb"><img src="/assets/img/tryon-094.webp" alt="Set áo yếm kem sọc nơ đen chân váy đen" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 94</span></div><div class="body"><h3 class="name" title="Set áo yếm kem sọc nơ đen chân váy đen">Set áo yếm kem sọc nơ đen chân váy đen</h3><div class="price">400.000₫</div><a class="buy" href="https://thuydeal.site/7oc" target="_blank" rel="noopener" aria-label="Xem Set áo yếm kem sọc nơ đen chân váy đen trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-95" data-n="95" data-name="vay hoa vang nhat khoac ren trang"><div class="thumb"><img src="/assets/img/tryon-095.webp" alt="Váy hoa vàng nhạt khoác ren trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 95</span></div><div class="body"><h3 class="name" title="Váy hoa vàng nhạt khoác ren trắng">Váy hoa vàng nhạt khoác ren trắng</h3><div class="price">376.000₫</div><a class="buy" href="https://thuydeal.site/1oV" target="_blank" rel="noopener" aria-label="Xem Váy hoa vàng nhạt khoác ren trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-96" data-n="96" data-name="set ao khoac vang chan vay den bong"><div class="thumb"><img src="/assets/img/tryon-096.webp" alt="Set áo khoác vàng chân váy đen bồng" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 96</span></div><div class="body"><h3 class="name" title="Set áo khoác vàng chân váy đen bồng">Set áo khoác vàng chân váy đen bồng</h3><div class="price">179.000₫</div><a class="buy" href="https://thuydeal.site/gbl" target="_blank" rel="noopener" aria-label="Xem Set áo khoác vàng chân váy đen bồng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-97" data-n="97" data-name="vay trang ren hoa khoac hong"><div class="thumb"><img src="/assets/img/tryon-097.webp" alt="Váy trắng ren hoa khoác hồng" width="720" height="800" loading="lazy"><span class="sticker">Món 97</span></div><div class="body"><h3 class="name" title="Váy trắng ren hoa khoác hồng">Váy trắng ren hoa khoác hồng</h3><div class="price">299.000₫</div><a class="buy" href="https://thuydeal.site/ZES" target="_blank" rel="noopener" aria-label="Xem Váy trắng ren hoa khoác hồng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-98" data-n="98" data-name="set ao thun trang in hinh chan vay jean xep ly"><div class="thumb"><img src="/assets/img/tryon-098.webp" alt="Set áo thun trắng in hình chân váy jean xếp ly" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 98</span></div><div class="body"><h3 class="name" title="Set áo thun trắng in hình chân váy jean xếp ly">Set áo thun trắng in hình chân váy jean xếp ly</h3><div class="price">799.999₫</div><a class="buy" href="https://thuydeal.site/yHN" target="_blank" rel="noopener" aria-label="Xem Set áo thun trắng in hình chân váy jean xếp ly trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-99" data-n="99" data-name="vay hoa vang nhat no hong khoac ren trang"><div class="thumb"><img src="/assets/img/tryon-099.webp" alt="Váy hoa vàng nhạt nơ hồng khoác ren trắng" width="720" height="800" loading="lazy"><span class="sticker">Món 99</span></div><div class="body"><h3 class="name" title="Váy hoa vàng nhạt nơ hồng khoác ren trắng">Váy hoa vàng nhạt nơ hồng khoác ren trắng</h3><div class="price">1.200.000₫</div><a class="buy" href="https://thuydeal.site/A84" target="_blank" rel="noopener" aria-label="Xem Váy hoa vàng nhạt nơ hồng khoác ren trắng trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-100" data-n="100" data-name="set ao quay vang soc quan short vang sao bien"><div class="thumb"><img src="/assets/img/tryon-100.webp" alt="Set áo quây vàng sọc quần short vàng sao biển" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 100</span></div><div class="body"><h3 class="name" title="Set áo quây vàng sọc quần short vàng sao biển">Set áo quây vàng sọc quần short vàng sao biển</h3><div class="price">250.000₫</div><a class="buy" href="https://thuydeal.site/3MJ" target="_blank" rel="noopener" aria-label="Xem Set áo quây vàng sọc quần short vàng sao biển trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-101" data-n="101" data-name="vay trang hoa xanh nhat beo co cao"><div class="thumb"><img src="/assets/img/tryon-101.webp" alt="Váy trắng hoa xanh nhạt bèo cổ cao" width="720" height="800" loading="lazy"><span class="sticker">Món 101</span></div><div class="body"><h3 class="name" title="Váy trắng hoa xanh nhạt bèo cổ cao">Váy trắng hoa xanh nhạt bèo cổ cao</h3><div class="price">589.000₫</div><a class="buy" href="https://thuydeal.site/Xom" target="_blank" rel="noopener" aria-label="Xem Váy trắng hoa xanh nhạt bèo cổ cao trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-102" data-n="102" data-name="vay xanh nhat hoa trang ren beo co cao"><div class="thumb"><img src="/assets/img/tryon-102.webp" alt="Váy xanh nhạt hoa trắng ren bèo cổ cao" width="720" height="800" loading="lazy"><span class="sticker sticker--lav">Món 102</span></div><div class="body"><h3 class="name" title="Váy xanh nhạt hoa trắng ren bèo cổ cao">Váy xanh nhạt hoa trắng ren bèo cổ cao</h3><div class="price">590.000₫</div><a class="buy" href="https://thuydeal.site/QgU" target="_blank" rel="noopener" aria-label="Xem Váy xanh nhạt hoa trắng ren bèo cổ cao trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <article class="card" id="mon-103" data-n="103" data-name="vay hong ren beo tang no"><div class="thumb"><img src="/assets/img/tryon-103.webp" alt="Váy hồng ren bèo tầng nơ" width="720" height="800" loading="lazy"><span class="sticker">Món 103</span></div><div class="body"><h3 class="name" title="Váy hồng ren bèo tầng nơ">Váy hồng ren bèo tầng nơ</h3><div class="price">1.386.000₫</div><a class="buy" href="https://thuydeal.site/Wn3" target="_blank" rel="noopener" aria-label="Xem Váy hồng ren bèo tầng nơ trên Shopee">Xem trên Shopee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+      <div class="empty" id="empty" role="status" hidden>
+        <svg viewBox="0 0 24 24" width="56" height="56" fill="#FCE4EC" stroke="#D96C98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <p class="empty-title">Chưa tìm thấy món đồ này rồi ♡</p>
+        <p class="empty-sub">Thử gõ tên khác, hoặc xem lại số món nhé.</p>
+        <button class="empty-reset" id="resetSearch" type="button">Xem tất cả món</button>
+      </div>
+    </div>
+  </main>
 </div>
 
 <footer class="cute-footer">
   <div class="foot-inner">
-    Mua qua link ở đây là ủng hộ kênh <b>Anniee Diary</b> đó ạ ♡<br>
-    Giá và ưu đãi theo giá Shopee tại thời điểm bạn mở link.<br>
-    <a href="/tiktok/">Xem 145 món unbox →</a><br>
-    <a href="/">Xem video tổng hợp trên YouTube →</a>
+    <p class="foot-love">Made with love by Annie ♡</p>
+    <p>Một số liên kết trên trang là liên kết tiếp thị liên kết.</p>
+    <a class="foot-link" href="/tiktok/">Xem 145 món unbox →</a>
   </div>
 </footer>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const PRODUCTS = [
-  {
-    "n": 1,
-    "name": "Áo trắng trễ vai chân váy denim",
-    "img": "/assets/img/tryon-001.webp",
-    "link": "https://thuydeal.site/sUa2",
-    "price": "265.000₫"
-  },
-  {
-    "n": 2,
-    "name": "Áo chấm bi trắng chân váy chấm bi",
-    "img": "/assets/img/tryon-002.webp",
-    "link": "https://thuydeal.site/QQE",
-    "price": "509.000₫"
-  },
-  {
-    "n": 3,
-    "name": "Váy kem trễ vai ren",
-    "img": "/assets/img/tryon-003.webp",
-    "link": "https://thuydeal.site/t6e",
-    "price": "520.000₫"
-  },
-  {
-    "n": 4,
-    "name": "Áo mèo hồng chân váy hồng xếp ly",
-    "img": "/assets/img/tryon-004.webp",
-    "link": "https://thuydeal.site/Okt",
-    "price": "189.999₫"
-  },
-  {
-    "n": 5,
-    "name": "Áo corset đen chân váy chấm bi trắng",
-    "img": "/assets/img/tryon-005.webp",
-    "link": "https://thuydeal.site/rqX",
-    "price": "199.571₫"
-  },
-  {
-    "n": 6,
-    "name": "Áo ren trắng cổ yếm chân váy đen xếp ly",
-    "img": "/assets/img/tryon-006.webp",
-    "link": "https://thuydeal.site/qbZ",
-    "price": "139.000₫"
-  },
-  {
-    "n": 7,
-    "name": "Áo corset kem chân váy trắng xếp ly",
-    "img": "/assets/img/tryon-007.webp",
-    "link": "https://thuydeal.site/OLT",
-    "price": "600.000₫"
-  },
-  {
-    "n": 8,
-    "name": "Áo thủy thủ trắng hồng chân váy hồng bèo",
-    "img": "/assets/img/tryon-008.webp",
-    "link": "https://thuydeal.site/66k",
-    "price": "445.000₫"
-  },
-  {
-    "n": 9,
-    "name": "Váy hồng tweed nơ trắng",
-    "img": "/assets/img/tryon-009.webp",
-    "link": "https://thuydeal.site/xCM",
-    "price": "355.000₫"
-  },
-  {
-    "n": 10,
-    "name": "Váy đỏ đô nơ kem",
-    "img": "/assets/img/tryon-010.webp",
-    "link": "https://thuydeal.site/kRx",
-    "price": "230.000₫"
-  },
-  {
-    "n": 11,
-    "name": "Áo vang nhạt chân váy ren trắng",
-    "img": "/assets/img/tryon-011.webp",
-    "link": "https://thuydeal.site/9na",
-    "price": "65.000₫"
-  },
-  {
-    "n": 12,
-    "name": "Áo ren xanh lá chân váy voan xanh",
-    "img": "/assets/img/tryon-012.webp",
-    "link": "https://thuydeal.site/lNe",
-    "price": "590.000₫"
-  },
-  {
-    "n": 13,
-    "name": "Váy hồng nơ ngực",
-    "img": "/assets/img/tryon-013.webp",
-    "link": "https://thuydeal.site/8Cv",
-    "price": "400.000₫"
-  },
-  {
-    "n": 14,
-    "name": "Áo cổ yếm xanh nhạt chân váy xòe",
-    "img": "/assets/img/tryon-014.webp",
-    "link": "https://thuydeal.site/wJp",
-    "price": "229.055₫"
-  },
-  {
-    "n": 15,
-    "name": "Váy hoa trắng tay phồng",
-    "img": "/assets/img/tryon-015.webp",
-    "link": "https://thuydeal.site/GTV",
-    "price": "540.000₫"
-  },
-  {
-    "n": 16,
-    "name": "Váy caro xanh xam nơ kem",
-    "img": "/assets/img/tryon-016.webp",
-    "link": "https://thuydeal.site/gQr",
-    "price": "399.000₫"
-  },
-  {
-    "n": 17,
-    "name": "Váy xanh dương hoa nổi",
-    "img": "/assets/img/tryon-017.webp",
-    "link": "https://thuydeal.site/ENZ",
-    "price": "2.100.000₫"
-  },
-  {
-    "n": 18,
-    "name": "Váy sọc hồng trắng",
-    "img": "/assets/img/tryon-018.webp",
-    "link": "https://thuydeal.site/pSk",
-    "price": "170.000₫"
-  },
-  {
-    "n": 19,
-    "name": "Váy ren trắng tay ngắn",
-    "img": "/assets/img/tryon-019.webp",
-    "link": "https://thuydeal.site/ejd",
-    "price": "3.800.000₫"
-  },
-  {
-    "n": 20,
-    "name": "Váy chấm bi trắng viền đen",
-    "img": "/assets/img/tryon-020.webp",
-    "link": "https://thuydeal.site/uTX",
-    "price": "414.000₫"
-  },
-  {
-    "n": 21,
-    "name": "Váy cổ yếm xanh xam",
-    "img": "/assets/img/tryon-021.webp",
-    "link": "https://thuydeal.site/SsD",
-    "price": "385.000₫"
-  },
-  {
-    "n": 22,
-    "name": "Váy caro xanh dương nơ trắng",
-    "img": "/assets/img/tryon-022.webp",
-    "link": "https://thuydeal.site/OMx",
-    "price": "145.327₫"
-  },
-  {
-    "n": 23,
-    "name": "Váy hồng chấm bi viền đen",
-    "img": "/assets/img/tryon-023.webp",
-    "link": "https://thuydeal.site/JEM",
-    "price": "520.000₫"
-  },
-  {
-    "n": 24,
-    "name": "Váy kem cổ yếm bèo tầng",
-    "img": "/assets/img/tryon-024.webp",
-    "link": "https://thuydeal.site/2GP",
-    "price": "750.000₫"
-  },
-  {
-    "n": 25,
-    "name": "Váy chấm bi kem hoa vai",
-    "img": "/assets/img/tryon-025.webp",
-    "link": "https://thuydeal.site/Ts4",
-    "price": "224.000₫"
-  },
-  {
-    "n": 26,
-    "name": "Váy chấm bi trắng quây",
-    "img": "/assets/img/tryon-026.webp",
-    "link": "https://thuydeal.site/9R0",
-    "price": "240.000₫"
-  },
-  {
-    "n": 27,
-    "name": "Váy caro đỏ tay phồng",
-    "img": "/assets/img/tryon-027.webp",
-    "link": "https://thuydeal.site/EFe",
-    "price": "230.000₫"
-  },
-  {
-    "n": 28,
-    "name": "Váy caro nâu cổ bé",
-    "img": "/assets/img/tryon-028.webp",
-    "link": "https://thuydeal.site/JRU",
-    "price": "624.000₫"
-  },
-  {
-    "n": 29,
-    "name": "Váy kem thêu lỗ cổ v",
-    "img": "/assets/img/tryon-029.webp",
-    "link": "https://thuydeal.site/Pep",
-    "price": "439.000₫"
-  },
-  {
-    "n": 30,
-    "name": "Áo caro đen trắng chân váy bèo",
-    "img": "/assets/img/tryon-030.webp",
-    "link": null,
-    "price": null
-  },
-  {
-    "n": 31,
-    "name": "Áo caro xam trễ vai chân váy nâu xếp ly",
-    "img": "/assets/img/tryon-031.webp",
-    "link": "https://thuydeal.site/NSp",
-    "price": "358.868₫"
-  },
-  {
-    "n": 32,
-    "name": "Áo đen chân váy trắng ren dài",
-    "img": "/assets/img/tryon-032.webp",
-    "link": "https://thuydeal.site/OHi",
-    "price": "164.000₫"
-  },
-  {
-    "n": 33,
-    "name": "Áo len hồng nơ chân váy trắng",
-    "img": "/assets/img/tryon-033.webp",
-    "link": "https://thuydeal.site/s7x",
-    "price": "220.000₫"
-  },
-  {
-    "n": 34,
-    "name": "Áo ren hoa chân váy jean",
-    "img": "/assets/img/tryon-034.webp",
-    "link": "https://thuydeal.site/cSH",
-    "price": "420.000₫"
-  },
-  {
-    "n": 35,
-    "name": "Áo trắng bèo corset hồng bèo",
-    "img": "/assets/img/tryon-035.webp",
-    "link": "https://thuydeal.site/S1z",
-    "price": "65.000₫"
-  },
-  {
-    "n": 36,
-    "name": "Áo vang nhạt chân váy jean xếp ly",
-    "img": "/assets/img/tryon-036.webp",
-    "link": "https://thuydeal.site/PSx",
-    "price": "149.000₫"
-  },
-  {
-    "n": 37,
-    "name": "Chân váy corset kem xếp ly ren",
-    "img": "/assets/img/tryon-037.webp",
-    "link": "https://thuydeal.site/dNr",
-    "price": "149.000₫"
-  },
-  {
-    "n": 38,
-    "name": "Set áo bandeau ren vang short trắng",
-    "img": "/assets/img/tryon-038.webp",
-    "link": "https://thuydeal.site/wRu",
-    "price": "679.000₫"
-  },
-  {
-    "n": 39,
-    "name": "Set áo caro quần short jean",
-    "img": "/assets/img/tryon-039.webp",
-    "link": "https://thuydeal.site/mLp",
-    "price": "144.000₫"
-  },
-  {
-    "n": 40,
-    "name": "Set áo khoác bé váy bé",
-    "img": "/assets/img/tryon-040.webp",
-    "link": "https://thuydeal.site/feO",
-    "price": "640.000₫"
-  },
-  {
-    "n": 41,
-    "name": "Set áo quần short ren trắng",
-    "img": "/assets/img/tryon-041.webp",
-    "link": "https://thuydeal.site/QE2",
-    "price": "315.000₫"
-  },
-  {
-    "n": 42,
-    "name": "Set áo ren trắng short tweed đen",
-    "img": "/assets/img/tryon-042.webp",
-    "link": "https://thuydeal.site/4W2",
-    "price": "750.000₫"
-  },
-  {
-    "n": 43,
-    "name": "Set áo trắng chân váy chấm bi",
-    "img": "/assets/img/tryon-043.webp",
-    "link": "https://thuydeal.site/3Oo",
-    "price": "411.568₫"
-  },
-  {
-    "n": 44,
-    "name": "Set corset chân váy hoa kem",
-    "img": "/assets/img/tryon-044.webp",
-    "link": "https://thuydeal.site/1UA",
-    "price": "395.000₫"
-  },
-  {
-    "n": 45,
-    "name": "Set corset đen nơ trắng chân váy xếp ly",
-    "img": "/assets/img/tryon-045.webp",
-    "link": "https://thuydeal.site/V8E",
-    "price": "199.571₫"
-  },
-  {
-    "n": 46,
-    "name": "Set corset trắng ren chân váy voan bèo trắng",
-    "img": "/assets/img/tryon-046.webp",
-    "link": "https://thuydeal.site/q7V",
-    "price": "798.000₫"
-  },
-  {
-    "n": 47,
-    "name": "Set hồng corset chân váy áo khoác",
-    "img": "/assets/img/tryon-047.webp",
-    "link": "https://thuydeal.site/Spn",
-    "price": "482.000₫"
-  },
-  {
-    "n": 48,
-    "name": "Set trắng trễ vai hoa chân váy ngắn",
-    "img": "/assets/img/tryon-048.webp",
-    "link": "https://thuydeal.site/JHn",
-    "price": "235.000₫"
-  },
-  {
-    "n": 49,
-    "name": "Váy corset hồng voan phồng",
-    "img": "/assets/img/tryon-049.webp",
-    "link": "https://thuydeal.site/a8R",
-    "price": "366.000₫"
-  },
-  {
-    "n": 50,
-    "name": "Váy da hơi hồng satin dài",
-    "img": "/assets/img/tryon-050.webp",
-    "link": "https://thuydeal.site/V9H",
-    "price": "898.560₫"
-  },
-  {
-    "n": 51,
-    "name": "Váy denim corset",
-    "img": "/assets/img/tryon-051.webp",
-    "link": "https://thuydeal.site/5FR",
-    "price": "169.000₫"
-  },
-  {
-    "n": 52,
-    "name": "Váy hồng corset voan",
-    "img": "/assets/img/tryon-052.webp",
-    "link": "https://thuydeal.site/ubp",
-    "price": "782.140₫"
-  },
-  {
-    "n": 53,
-    "name": "Váy hồng nhung nơ to",
-    "img": "/assets/img/tryon-053.webp",
-    "link": "https://thuydeal.site/NWy",
-    "price": "255.000₫"
-  },
-  {
-    "n": 54,
-    "name": "Váy hồng nơ satin",
-    "img": "/assets/img/tryon-054.webp",
-    "link": "https://thuydeal.site/N67",
-    "price": "769.000₫"
-  },
-  {
-    "n": 55,
-    "name": "Váy hồng voan xếp ly",
-    "img": "/assets/img/tryon-055.webp",
-    "link": "https://thuydeal.site/6ei",
-    "price": "420.000₫"
-  },
-  {
-    "n": 56,
-    "name": "Váy ren trắng nơ satin to",
-    "img": "/assets/img/tryon-056.webp",
-    "link": "https://thuydeal.site/fzC",
-    "price": "870.000₫"
-  },
-  {
-    "n": 57,
-    "name": "Váy ren trắng treo moc",
-    "img": "/assets/img/tryon-057.webp",
-    "link": "https://thuydeal.site/q89",
-    "price": "325.000₫"
-  },
-  {
-    "n": 58,
-    "name": "Váy satin kem hai tầng công chúa",
-    "img": "/assets/img/tryon-058.webp",
-    "link": "https://thuydeal.site/d8o",
-    "price": "1.350.000₫"
-  },
-  {
-    "n": 59,
-    "name": "Váy satin xanh lỗ",
-    "img": "/assets/img/tryon-059.webp",
-    "link": "https://thuydeal.site/Koo",
-    "price": "350.000₫"
-  },
-  {
-    "n": 60,
-    "name": "Váy tím nhạt bèo",
-    "img": "/assets/img/tryon-060.webp",
-    "link": "https://thuydeal.site/fho",
-    "price": "1.304.000₫"
-  },
-  {
-    "n": 61,
-    "name": "Váy trắng nơ hồng",
-    "img": "/assets/img/tryon-061.webp",
-    "link": "https://thuydeal.site/D6d",
-    "price": "260.000₫"
-  },
-  {
-    "n": 62,
-    "name": "Váy trắng xếp ly nơ đen",
-    "img": "/assets/img/tryon-062.webp",
-    "link": "https://thuydeal.site/Sfe",
-    "price": "790.000₫"
-  },
-  {
-    "n": 63,
-    "name": "Váy xam corset cuc chân váy bèo",
-    "img": "/assets/img/tryon-063.webp",
-    "link": "https://thuydeal.site/LSe",
-    "price": "515.000₫"
-  },
-  {
-    "n": 64,
-    "name": "Set áo hai dây caro đen trắng chân váy jean ngắn",
-    "img": "/assets/img/tryon-064.webp",
-    "link": "https://thuydeal.site/VO8",
-    "price": "320.000₫"
-  },
-  {
-    "n": 65,
-    "name": "Set áo caro đỏ bèo vai quần short jean",
-    "img": "/assets/img/tryon-065.webp",
-    "link": "https://thuydeal.site/pGC",
-    "price": "255.000₫"
-  },
-  {
-    "n": 66,
-    "name": "Set áo hồng cổ V nơ to quần short jean",
-    "img": "/assets/img/tryon-066.webp",
-    "link": "https://thuydeal.site/8lq",
-    "price": "199.000₫"
-  },
-  {
-    "n": 67,
-    "name": "Set áo hồng tay phồng chân váy jean xếp ly",
-    "img": "/assets/img/tryon-067.webp",
-    "link": "https://thuydeal.site/W5Z",
-    "price": "280.000₫"
-  },
-  {
-    "n": 68,
-    "name": "Set áo xanh nhạt tay phồng viền ren quần short kem",
-    "img": "/assets/img/tryon-068.webp",
-    "link": "https://thuydeal.site/oMK",
-    "price": "550.000₫"
-  },
-  {
-    "n": 69,
-    "name": "Váy trắng chấm bi đen hai dây nơ ngực bèo tầng",
-    "img": "/assets/img/tryon-069.webp",
-    "link": "https://thuydeal.site/DC5",
-    "price": "475.000₫"
-  },
-  {
-    "n": 70,
-    "name": "Váy xanh lá chấm bi trắng hai dây bèo",
-    "img": "/assets/img/tryon-070.webp",
-    "link": "https://thuydeal.site/jsQ",
-    "price": "600.000₫"
-  },
-  {
-    "n": 71,
-    "name": "Váy trắng chấm bi đen hai dây bèo tầng xòe",
-    "img": "/assets/img/tryon-071.webp",
-    "link": "https://thuydeal.site/4VP",
-    "price": "375.000₫"
-  },
-  {
-    "n": 72,
-    "name": "Váy xanh nhạt hai dây viền ren bèo",
-    "img": "/assets/img/tryon-072.webp",
-    "link": "https://thuydeal.site/uNq",
-    "price": "189.000₫"
-  },
-  {
-    "n": 73,
-    "name": "Váy xanh nhạt ren tay phồng cổ vuông",
-    "img": "/assets/img/tryon-073.webp",
-    "link": "https://thuydeal.site/6Qk",
-    "price": "476.280₫"
-  },
-  {
-    "n": 74,
-    "name": "Váy hồng nhạt chấm bi tay bồng cổ vuông",
-    "img": "/assets/img/tryon-074.webp",
-    "link": "https://thuydeal.site/uh5",
-    "price": "547.068₫"
-  },
-  {
-    "n": 75,
-    "name": "Váy trắng chấm bi đen hai dây nơ bèo xòe",
-    "img": "/assets/img/tryon-075.webp",
-    "link": "https://thuydeal.site/4VP",
-    "price": "375.000₫"
-  },
-  {
-    "n": 76,
-    "name": "Váy trắng chấm bi đen sát nách bèo tầng",
-    "img": "/assets/img/tryon-076.webp",
-    "link": "https://thuydeal.site/QIN",
-    "price": "518.000₫"
-  },
-  {
-    "n": 77,
-    "name": "Váy đỏ rượu caro sát nách bèo tầng",
-    "img": "/assets/img/tryon-077.webp",
-    "link": "https://thuydeal.site/5az",
-    "price": "195.000₫"
-  },
-  {
-    "n": 78,
-    "name": "Váy vàng caro thắt đai eo bèo tầng",
-    "img": "/assets/img/tryon-078.webp",
-    "link": "https://thuydeal.site/90o",
-    "price": "440.000₫"
-  },
-  {
-    "n": 79,
-    "name": "Set áo vàng caro hai dây chân váy bèo tầng",
-    "img": "/assets/img/tryon-079.webp",
-    "link": "https://thuydeal.site/7NA",
-    "price": "299.000₫"
-  },
-  {
-    "n": 80,
-    "name": "Váy vàng caro lệch vai bèo tầng",
-    "img": "/assets/img/tryon-080.webp",
-    "link": "https://thuydeal.site/ahI",
-    "price": "300.000₫"
-  },
-  {
-    "n": 81,
-    "name": "Set áo vàng ren nơ vai quần short kem",
-    "img": "/assets/img/tryon-081.webp",
-    "link": "https://thuydeal.site/SJF",
-    "price": "200.000₫"
-  },
-  {
-    "n": 82,
-    "name": "Set áo xanh caro bèo vai quần short trắng",
-    "img": "/assets/img/tryon-082.webp",
-    "link": "https://thuydeal.site/AEB",
-    "price": "145.000₫"
-  },
-  {
-    "n": 83,
-    "name": "Set áo hồng caro tay bồng quần short jean rách",
-    "img": "/assets/img/tryon-083.webp",
-    "link": "https://thuydeal.site/pX5",
-    "price": "346.250₫"
-  },
-  {
-    "n": 84,
-    "name": "Set áo hồng caro quây chân váy jean thêu",
-    "img": "/assets/img/tryon-084.webp",
-    "link": "https://thuydeal.site/b0Q",
-    "price": "700.000₫"
-  },
-  {
-    "n": 85,
-    "name": "Set áo hoa ren corset chân váy jean xếp ly",
-    "img": "/assets/img/tryon-085.webp",
-    "link": "https://thuydeal.site/3l2",
-    "price": "939.000₫"
-  },
-  {
-    "n": 86,
-    "name": "Set áo yếm jean chân váy jean xếp ly",
-    "img": "/assets/img/tryon-086.webp",
-    "link": "https://thuydeal.site/aXv",
-    "price": "477.000₫"
-  },
-  {
-    "n": 87,
-    "name": "Váy hoa hai dây nơ xanh lá bèo",
-    "img": "/assets/img/tryon-087.webp",
-    "link": "https://thuydeal.site/eoa",
-    "price": "120.000₫"
-  },
-  {
-    "n": 88,
-    "name": "Váy xanh đậm hoa trắng hai dây cổ đổ",
-    "img": "/assets/img/tryon-088.webp",
-    "link": "https://thuydeal.site/fUx",
-    "price": "120.000₫"
-  },
-  {
-    "n": 89,
-    "name": "Váy xanh lá hoa đen cổ V hai dây",
-    "img": "/assets/img/tryon-089.webp",
-    "link": "https://thuydeal.site/wQe",
-    "price": "1.050.000₫"
-  },
-  {
-    "n": 90,
-    "name": "Váy xanh đậm cổ V viền đá",
-    "img": "/assets/img/tryon-090.webp",
-    "link": "https://thuydeal.site/OWj",
-    "price": "190.000₫"
-  },
-  {
-    "n": 91,
-    "name": "Váy xanh caro bèo vai cổ vuông",
-    "img": "/assets/img/tryon-091.webp",
-    "link": "https://thuydeal.site/tYt",
-    "price": "405.840₫"
-  },
-  {
-    "n": 92,
-    "name": "Váy đỏ caro hai dây dây rút ngực",
-    "img": "/assets/img/tryon-092.webp",
-    "link": "https://thuydeal.site/Vq9",
-    "price": "250.000₫"
-  },
-  {
-    "n": 93,
-    "name": "Set áo len móc hoa quần short len đỏ",
-    "img": "/assets/img/tryon-093.webp",
-    "link": "https://thuydeal.site/hkh",
-    "price": "399.000₫"
-  },
-  {
-    "n": 94,
-    "name": "Set áo yếm kem sọc nơ đen chân váy đen",
-    "img": "/assets/img/tryon-094.webp",
-    "link": "https://thuydeal.site/7oc",
-    "price": "400.000₫"
-  },
-  {
-    "n": 95,
-    "name": "Váy hoa vàng nhạt khoác ren trắng",
-    "img": "/assets/img/tryon-095.webp",
-    "link": "https://thuydeal.site/1oV",
-    "price": "376.000₫"
-  },
-  {
-    "n": 96,
-    "name": "Set áo khoác vàng chân váy đen bồng",
-    "img": "/assets/img/tryon-096.webp",
-    "link": "https://thuydeal.site/gbl",
-    "price": "179.000₫"
-  },
-  {
-    "n": 97,
-    "name": "Váy trắng ren hoa khoác hồng",
-    "img": "/assets/img/tryon-097.webp",
-    "link": "https://thuydeal.site/ZES",
-    "price": "299.000₫"
-  },
-  {
-    "n": 98,
-    "name": "Set áo thun trắng in hình chân váy jean xếp ly",
-    "img": "/assets/img/tryon-098.webp",
-    "link": "https://thuydeal.site/yHN",
-    "price": "799.999₫"
-  },
-  {
-    "n": 99,
-    "name": "Váy hoa vàng nhạt nơ hồng khoác ren trắng",
-    "img": "/assets/img/tryon-099.webp",
-    "link": "https://thuydeal.site/A84",
-    "price": "1.200.000₫"
-  },
-  {
-    "n": 100,
-    "name": "Set áo quây vàng sọc quần short vàng sao biển",
-    "img": "/assets/img/tryon-100.webp",
-    "link": "https://thuydeal.site/3MJ",
-    "price": "250.000₫"
-  },
-  {
-    "n": 101,
-    "name": "Váy trắng hoa xanh nhạt bèo cổ cao",
-    "img": "/assets/img/tryon-101.webp",
-    "link": "https://thuydeal.site/Xom",
-    "price": "589.000₫"
-  },
-  {
-    "n": 102,
-    "name": "Váy xanh nhạt hoa trắng ren bèo cổ cao",
-    "img": "/assets/img/tryon-102.webp",
-    "link": "https://thuydeal.site/QgU",
-    "price": "590.000₫"
-  },
-  {
-    "n": 103,
-    "name": "Váy hồng ren bèo tầng nơ",
-    "img": "/assets/img/tryon-103.webp",
-    "link": "https://thuydeal.site/Wn3",
-    "price": "1.386.000₫"
-  }
-];
-
-const listEl = document.getElementById("list");
+const emptyEl = document.getElementById("empty");
 const countEl = document.getElementById("count");
 const searchEl = document.getElementById("search");
+const clearBtn = document.getElementById("searchClear");
+const resetBtn = document.getElementById("resetSearch");
 const toastEl = document.getElementById("toast");
 let toastTimer = null;
+
+const cards = Array.from(document.querySelectorAll(".card"));
+
+// Pastel placeholder (same 9:10 box) when a product photo fails to load.
+const PLACEHOLDER = "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="800" viewBox="0 0 720 800">' +
+  '<rect width="720" height="800" fill="#FCE4EC"/>' +
+  '<path d="M360 480C300 430 260 390 260 340c0-35 28-60 58-60 22 0 38 12 42 26 4-14 20-26 42-26 30 0 58 25 58 60 0 50-40 90-100 140z" fill="#F4B8CF"/>' +
+  '<circle cx="250" cy="250" r="10" fill="#E8DDF5"/><circle cx="480" cy="220" r="7" fill="#E8DDF5"/>' +
+  '</svg>');
 
 function toast(msg) {
   toastEl.textContent = msg;
@@ -878,66 +448,98 @@ function toast(msg) {
 }
 
 // Tìm không cần dấu: "guong" vẫn ra "gương", "ao len" ra "áo len".
+// Gộp khoảng trắng thừa ("áo  len" = "áo len") để không hụt kết quả.
 function norm(s) {
-  return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
-function cardHTML(p) {
-  return '<article class="card" id="mon-' + p.n + '">' +
-    '<div class="thumb">' +
-      '<img src="' + p.img + '" alt="' + p.name.replace(/"/g, "&quot;") + '" loading="lazy">' +
-      '<span class="badge">Món ' + p.n + '</span>' +
-    '</div>' +
-    '<div class="body">' +
-      '<div class="name">' + p.name + '</div>' +
-      '<div class="price">' + (p.price ? p.price : '<small>Giá tốt trên Shopee</small>') + '</div>' +
-      '<button class="buy" type="button">Mua ngay ♡</button>' +
-    '</div></article>';
+function cardLink(card) {
+  const a = card.querySelector("a.buy");
+  return a ? a.getAttribute("href") : null;
 }
 
-function bindCard(card, p) {
-  const goBuy = () => {
-    if (p.link) window.open(p.link, "_blank");
-    else toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
-  };
-  card.querySelector(".buy").addEventListener("click", (e) => { e.stopPropagation(); goBuy(); });
-  card.addEventListener("click", goBuy);
-}
-
-function render(list) {
-  listEl.innerHTML = "";
-  countEl.textContent = "Đang hiển thị " + list.length + "/" + PRODUCTS.length + " món";
-  if (!list.length) {
-    listEl.innerHTML = '<div class="empty">Không tìm thấy món này, bạn thử từ khác nhé ♡</div>';
-    return;
-  }
-  const g = document.createElement("div");
-  g.className = "grid";
-  list.forEach(p => {
-    const tmp = document.createElement("div");
-    tmp.innerHTML = cardHTML(p);
-    const card = tmp.firstChild;
-    bindCard(card, p);
-    g.appendChild(card);
+// Cards are static HTML: bind each card once (image fallback + whole-card
+// tap). The buy <a> navigates itself; stopPropagation keeps the link from
+// opening twice (once from the <a>, once from the card handler).
+cards.forEach((card) => {
+  const img = card.querySelector("img");
+  img.addEventListener("error", () => { img.src = PLACEHOLDER; }, { once: true });
+  if (img.complete && img.naturalWidth === 0) img.src = PLACEHOLDER;
+  const buyEl = card.querySelector(".buy");
+  buyEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!cardLink(card)) toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
   });
-  listEl.appendChild(g);
+  card.addEventListener("click", () => {
+    const link = cardLink(card);
+    if (link) window.open(link, "_blank", "noopener");
+    else toast("Link mua của món này đang được cập nhật, bạn quay lại sau nhé ♡");
+  });
+});
+
+// Card xuất hiện mềm khi cuộn vào; nếu trình duyệt không hỗ trợ
+// IntersectionObserver (hoặc observer chưa kịp chạy) thì hiện ngay.
+const io = ("IntersectionObserver" in window) ? new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  });
+}, { rootMargin: "0px 0px 40px 0px" }) : null;
+
+function reveal() {
+  const hidden = document.querySelectorAll(".card:not(.in)");
+  if (io) hidden.forEach((c) => io.observe(c));
+  else hidden.forEach((c) => c.classList.add("in"));
+  setTimeout(() => document.querySelectorAll(".card:not(.in)").forEach((c) => c.classList.add("in")), 1500);
+}
+
+function syncClear() {
+  clearBtn.hidden = !searchEl.value;
 }
 
 function applyFilter() {
-  const q = norm(searchEl.value.trim());
-  let list = PRODUCTS;
+  const q = norm(searchEl.value);
+  syncClear();
+  let shown = 0;
   if (q) {
-    const asNum = parseInt(q, 10);
-    list = PRODUCTS.filter(p => {
-      if (!isNaN(asNum) && String(p.n) === q) return true;
-      return norm(p.name).includes(q);
-    });
+    if (/^\d+$/.test(q)) {
+      // Tìm theo số: "7" ra món 7, "07" cũng ra món 7.
+      const n = parseInt(q, 10);
+      cards.forEach((card) => {
+        const show = parseInt(card.dataset.n, 10) === n;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+    } else {
+      cards.forEach((card) => {
+        const show = card.dataset.name.indexOf(q) !== -1;
+        card.hidden = !show;
+        if (show) shown++;
+      });
+    }
+  } else {
+    cards.forEach((card) => { card.hidden = false; });
+    shown = cards.length;
   }
-  render(list);
+  countEl.textContent = q
+    ? (shown ? "Tìm thấy " + shown + " món phù hợp" : "Không tìm thấy món phù hợp")
+    : cards.length + " món đồ xinh";
+  emptyEl.hidden = shown !== 0;
 }
 
+clearBtn.addEventListener("click", () => {
+  searchEl.value = "";
+  syncClear();
+  applyFilter();
+  searchEl.focus();
+});
+resetBtn.addEventListener("click", () => {
+  searchEl.value = "";
+  syncClear();
+  applyFilter();
+  searchEl.focus();
+});
 searchEl.addEventListener("input", applyFilter);
-render(PRODUCTS);
+reveal();
 </script>
 </body>
 </html>
